@@ -1,0 +1,13 @@
+phase,repeat_index,order_within_repeat,execution_order,model,precision,artifact_path,trial_id,randomization_seed
+pilot,1,1,1,kws_std_conv_32,int8,models/kws_std_conv_32_int8.tflite,archpair_r01_o001_kws_std_conv_32_int8,8127806265869806517
+pilot,1,2,2,std_conv_32,int8,models/std_conv_32_int8.tflite,archpair_r01_o002_std_conv_32_int8,8127806265869806517
+pilot,1,3,3,dw_conv_64,int8,models/dw_conv_64_int8.tflite,archpair_r01_o003_dw_conv_64_int8,8127806265869806517
+pilot,1,4,4,kws_dw_conv_64,int8,models/kws_dw_conv_64_int8.tflite,archpair_r01_o004_kws_dw_conv_64_int8,8127806265869806517
+pilot,2,1,5,kws_std_conv_32,int8,models/kws_std_conv_32_int8.tflite,archpair_r02_o001_kws_std_conv_32_int8,6689037159897952608
+pilot,2,2,6,kws_dw_conv_64,int8,models/kws_dw_conv_64_int8.tflite,archpair_r02_o002_kws_dw_conv_64_int8,6689037159897952608
+pilot,2,3,7,std_conv_32,int8,models/std_conv_32_int8.tflite,archpair_r02_o003_std_conv_32_int8,6689037159897952608
+pilot,2,4,8,dw_conv_64,int8,models/dw_conv_64_int8.tflite,archpair_r02_o004_dw_conv_64_int8,6689037159897952608
+pilot,3,1,9,kws_dw_conv_64,int8,models/kws_dw_conv_64_int8.tflite,archpair_r03_o001_kws_dw_conv_64_int8,8710827794370702332
+pilot,3,2,10,dw_conv_64,int8,models/dw_conv_64_int8.tflite,archpair_r03_o002_dw_conv_64_int8,8710827794370702332
+pilot,3,3,11,kws_std_conv_32,int8,models/kws_std_conv_32_int8.tflite,archpair_r03_o003_kws_std_conv_32_int8,8710827794370702332
+pilot,3,4,12,std_conv_32,int8,models/std_conv_32_int8.tflite,archpair_r03_o004_std_conv_32_int8,8710827794370702332

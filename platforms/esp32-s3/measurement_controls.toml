@@ -1,0 +1,84 @@
+schema_version = 1
+
+[firmware]
+protocol_version = 10
+runtime = "TensorFlow Lite Micro"
+esp_idf_version = "5.5.5"
+tflm_component_version = "1.4.0"
+esp_nn_component_version = "1.4.1"
+kernel_mode = "esp_nn_optimized"
+arduino_layer_used = false
+cpu_frequency_mhz = 240
+model_precision = "int8"
+model_storage = "memory_mapped_flash"
+input_bank_storage_during_trial = "psram"
+tensor_arena_storage = "psram"
+tensor_arena_capacity_bytes = 2097152
+wireless_subsystems_initialized = false
+temperature_source = "ESP32-S3_internal_temperature_sensor_before_and_after_windows"
+
+[serial]
+baud = 115200
+command_timeout_s = 1800.0
+measured_phase_uart_output = false
+
+[phase_signal]
+esp32_gpio = 4
+raspberry_pi_gpio = 17
+raspberry_pi_header_pin = 11
+raspberry_pi_gpiochip = "/dev/gpiochip0"
+mode = "active_gate"
+edge_sequence = ["rising", "falling"]
+signal_semantics = "low_while_idle_high_only_during_repeated_inference"
+event_clock = "monotonic"
+raspberry_pi_bias = "pull_down"
+
+[measurement_host]
+platform = "raspberry_pi_4"
+logger_cpu_affinity = 2
+host_power_inside_measurement_boundary = false
+
+[monitor]
+model = "INA226"
+i2c_bus = 1
+i2c_address = 0x40
+update_interval_actual_ms = 9.0
+power_poll_interval_ms = 2.0
+auxiliary_poll_interval_ms = 20.0
+shunt_ohms = 0.002
+shunt_resistor_uohm = 2000
+primary_power_source = "power1_input"
+bus_voltage_source = "in1_input"
+current_source = "curr1_input"
+
+[trial]
+logger_lead_s = 1.0
+logger_trail_s = 1.0
+input_sequence_length = 120
+input_sequence_order = "0_to_119_repeated"
+idle_match_policy = "mean_of_adjacent_pre_and_post_idle_power"
+energy_integration = "trapezoidal_direct_gpio_monotonic_timestamps"
+active_scope = "input_copy_invoke_output_copy_and_latency_bookkeeping"
+invoke_latency_scope = "tflm_interpreter_invoke_only"
+
+[formal_measurement]
+repetitions = 3
+master_randomization_seed = 20260825
+warmup_count = 25
+settle_s = 5.0
+window_s = 10.0
+inter_trial_delay_s = 5.0
+batching = "operator_selected_max_trials_with_frozen_schedule_resume"
+maximum_absolute_idle_drift_pct = 5.0
+maximum_power_poll_gap_ms = 50.0
+minimum_bus_voltage_V = 4.90
+
+[calibration]
+voltage_current_power_values = "nominal_non_traceably_calibrated"
+shunt_resistance_ohms = 0.002
+shunt_resistance_basis = "module_R002_marking_and_driver_configuration"
+zero_current_characterization_repeats = 4
+zero_current_mean_mA = -0.070000
+zero_current_offset_applied = false
+absolute_current_calibration = "not_traceable"
+interpretation = "within_platform_comparative_measurement_with_stated_limits"

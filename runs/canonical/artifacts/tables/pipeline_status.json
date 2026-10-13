@@ -1,0 +1,615 @@
+{
+  "run_mode": "canonical",
+  "models": {
+    "resnet8": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "reload_validation": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "mobilenetv2_tiny_vww": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "reload_validation": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "fc_autoencoder_toyadmos": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "ds_cnn": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "std_conv_16": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "std_conv_20": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "std_conv_24": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "std_conv_28": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "std_conv_32": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "std_conv_36": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "std_conv_40": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "dw_conv_40": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "dw_conv_48": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "dw_conv_56": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "dw_conv_64": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "dw_conv_72": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "dw_conv_80": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "dw_conv_96": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "highres_lowchan_8": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "highres_lowchan_12": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "highres_lowchan_16": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "highres_lowchan_20": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "lowres_highchan_24": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "lowres_highchan_32": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "lowres_highchan_48": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "lowres_highchan_64": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "mlp_64": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "mlp_128": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "mlp_256": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "mlp_512": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "bottleneck_residual_8": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "bottleneck_residual_12": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "bottleneck_residual_16": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "bottleneck_residual_20": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "kws_std_conv_20": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "kws_std_conv_24": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "kws_std_conv_28": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "kws_std_conv_32": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "kws_dw_conv_40": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "kws_dw_conv_48": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "kws_dw_conv_56": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "kws_dw_conv_64": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    },
+    "dense_bottleneck_kws": {
+      "training": {
+        "status": "complete",
+        "detail": ""
+      },
+      "conversion": {
+        "status": "complete",
+        "detail": ""
+      },
+      "quality_gate": {
+        "status": "included",
+        "detail": ""
+      }
+    }
+  }
+}

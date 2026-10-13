@@ -1,0 +1,17 @@
+{
+  "esp_nn_version": "1.4.1",
+  "sources": {
+    "analysis/esp32-s3/tables/esp32_condition_summary.csv": "1ae8335dc6def734dc2d7ecd6bb44e59d69e20c414f94bc97575925f1714cdb6",
+    "analysis/esp32-s3/tables/primary_near_mac_cross_platform.csv": "c0a4e5b00fd2c0f391fd51ce5cdcd4eda90d145461e5265a26bf3c1f04fc20dd",
+    "analysis/raspberry-pi/tables/rpi4_condition_summary.csv": "f4eaa58c4f00f6a196e4b828506c69efd862705f072b27a99e78e1f8abc7470d",
+    "analysis/esp32-s3/build_paper_figures.py": "da1d23d8161fbdddeec6b7e90b2e2eae0b564ba2b41ad51691cc7003cd8ee55d"
+  },
+  "outputs": {
+    "paper/figures/generated/figure_3_4_near_mac_comparison.png": "e47c2945901d2a29ec6d2326a527bce437343042f6061ba9bb2a54c023f971df",
+    "paper/figures/generated/figure_3_2_energy_vs_macs.png": "fb064db22043c2f43081a4596f8abf352ed0e43de603d59c56326424df7e2797",
+    "paper/figures/generated/figure_3_5_energy_vs_latency.png": "3df208bb109ac853f7c640c6fbabc04eff360b87c4fb7e90e27d6f73a53da6f1",
+    "paper/figures/generated/figure_3_3_energy_vs_static_bytes.png": "ef17b9c0a781edd7da9cab9b9e3db03c98b57b9cc99c5b3daac39eca836ad200",
+    "paper/figures/generated/figure_3_1_platform_repeatability.png": "43bc6a27947e28bada524e79a0b5894a64742d367c9b774c20ec34a01f786cfa",
+    "paper/figures/generated/figure_3_6_platform_and_precision.png": "0d6567a6b83113a10fc0c0b34877969bba9c7136c0d9237b38617b1598765fcf"
+  }
+}

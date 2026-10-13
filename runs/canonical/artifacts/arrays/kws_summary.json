@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "dataset": "Speech Commands v0.02",
+  "task": "12-class keyword spotting",
+  "sample_rate": 16000,
+  "n_samples": 16000,
+  "mfcc_coefficients": 10,
+  "stft_frame_length": 640,
+  "stft_frame_step": 320,
+  "fft_length": 1024,
+  "mel_bins": 40,
+  "lower_frequency_hz": 20.0,
+  "upper_frequency_hz": 4000.0,
+  "feature": "MFCC, 49 time frames x 10 coefficients",
+  "class_names": [
+    "yes",
+    "no",
+    "up",
+    "down",
+    "left",
+    "right",
+    "on",
+    "off",
+    "stop",
+    "go",
+    "unknown",
+    "silence"
+  ],
+  "unknown_policy": "unknown sampled per split to approximately one average keyword class",
+  "silence_policy": "random 1 s background-noise windows generated per split to approximately one average keyword class",
+  "unknown_ratio": 1.0,
+  "silence_ratio": 1.0,
+  "silence_gain_range": [
+    0.0,
+    0.15
+  ],
+  "silence_source_split_policy": "background-noise recordings partitioned before window sampling",
+  "silence_source_files": {
+    "train": [
+      "pink_noise.wav",
+      "exercise_bike.wav",
+      "white_noise.wav",
+      "running_tap.wav"
+    ],
+    "val": [
+      "dude_miaowing.wav"
+    ],
+    "test": [
+      "doing_the_dishes.wav"
+    ]
+  },
+  "rebuild_info": {
+    "keyword_counts_before_sampling": {
+      "train": {
+        "yes": 3228,
+        "no": 3130,
+        "up": 2948,
+        "down": 3134,
+        "left": 3037,
+        "right": 3019,
+        "on": 3086,
+        "off": 2970,
+        "stop": 3111,
+        "go": 3106
+      },
+      "val": {
+        "yes": 397,
+        "no": 406,
+        "up": 350,
+        "down": 377,
+        "left": 352,
+        "right": 363,
+        "on": 363,
+        "off": 373,
+        "stop": 350,
+        "go": 372
+      },
+      "test": {
+        "yes": 419,
+        "no": 405,
+        "up": 425,
+        "down": 406,
+        "left": 412,
+        "right": 396,
+        "on": 396,
+        "off": 402,
+        "stop": 411,
+        "go": 402
+      }
+    },
+    "unknown_pool_sizes": {
+      "train": 54074,
+      "val": 6278,
+      "test": 6931
+    },
+    "unknown_targets": {
+      "train": 3077,
+      "val": 370,
+      "test": 407
+    }
+  },
+  "silence_targets": {
+    "train": 3077,
+    "val": 370,
+    "test": 407
+  },
+  "class_distribution": {
+    "train": {
+      "yes": 3228,
+      "no": 3130,
+      "up": 2948,
+      "down": 3134,
+      "left": 3037,
+      "right": 3019,
+      "on": 3086,
+      "off": 2970,
+      "stop": 3111,
+      "go": 3106,
+      "unknown": 3077,
+      "silence": 3077
+    },
+    "val": {
+      "yes": 397,
+      "no": 406,
+      "up": 350,
+      "down": 377,
+      "left": 352,
+      "right": 363,
+      "on": 363,
+      "off": 373,
+      "stop": 350,
+      "go": 372,
+      "unknown": 370,
+      "silence": 370
+    },
+    "test": {
+      "yes": 419,
+      "no": 405,
+      "up": 425,
+      "down": 406,
+      "left": 412,
+      "right": 396,
+      "on": 396,
+      "off": 402,
+      "stop": 411,
+      "go": 402,
+      "unknown": 407,
+      "silence": 407
+    }
+  }
+}

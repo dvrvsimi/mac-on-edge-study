@@ -1,0 +1,183 @@
+{
+  "acceptance_limits": {
+    "batching": "operator_selected_max_trials_with_frozen_schedule_resume",
+    "inter_trial_delay_s": 5.0,
+    "master_randomization_seed": 20260825,
+    "maximum_absolute_idle_drift_pct": 5.0,
+    "maximum_power_poll_gap_ms": 50.0,
+    "minimum_bus_voltage_V": 4.9,
+    "repetitions": 3,
+    "settle_s": 5.0,
+    "warmup_count": 25,
+    "window_s": 10.0
+  },
+  "active_alignment_limit_ms": 9.0,
+  "active_phase_duration_difference_ms": 0.08704699999907461,
+  "calibration": {
+    "absolute_current_calibration": "not_traceable",
+    "interpretation": "within_platform_comparative_measurement_with_stated_limits",
+    "shunt_resistance_basis": "module_R002_marking_and_driver_configuration",
+    "shunt_resistance_ohms": 0.002,
+    "voltage_current_power_values": "nominal_non_traceably_calibrated",
+    "zero_current_characterization_repeats": 4,
+    "zero_current_mean_mA": -0.07,
+    "zero_current_offset_applied": false
+  },
+  "completed_at_utc": "2026-10-12T21:52:23.533252+00:00",
+  "exclusion_reasons": [],
+  "execution_order": 9,
+  "firmware": {
+    "active_duration_us": "10023354",
+    "artifact_bytes": "66392",
+    "artifact_sha256": "139eb56edf6da65fe1a97b56e2fba5375af7d0789c7ae62c0fc1443bb9ab964e",
+    "chip_cores": "2",
+    "cpu_frequency_mhz": "240",
+    "esp_idf_version": "v5.5.5",
+    "esp_nn_component_version": "1.4.1",
+    "failed_inferences": "0",
+    "firmware_elf_sha256": "3aaa2d5329440e902f4c8936d292d5ee1cf73b436f194b818548a1e79f253d7a",
+    "firmware_version": "10",
+    "input_bank_trial_storage": "psram",
+    "input_elements_per_sample": "3072",
+    "input_sample_count": "120",
+    "kernel_mode": "esp_nn_optimized",
+    "model_name": "std_conv_32",
+    "model_storage": "memory_mapped_flash",
+    "output_retrieval_checksum": "34257",
+    "phase_signal_edge_sequence": "rising,falling",
+    "phase_signal_gpio": "4",
+    "phase_signal_mode": "active_gate",
+    "post_idle_duration_us": "10006625",
+    "pre_idle_duration_us": "10007105",
+    "precision": "int8",
+    "psram_bytes": "8388608",
+    "psram_detected": "true",
+    "quantized_input_bank_sha256": "8180e33f931d867189d7bd766520ec8353c2942a1a46eb5881e3052b3015b22a",
+    "settle_ms": "5000",
+    "source_input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+    "successful_inferences": "226",
+    "task": "cifar10",
+    "task_watchdog_timeout_s": "60",
+    "temperature_end_C": "36.200",
+    "temperature_start_C": "35.200",
+    "tensor_arena_capacity_bytes": "2097152",
+    "tensor_arena_placement": "psram",
+    "tensor_arena_used_bytes": "55436",
+    "tflm_component_commit": "75e189e376132a2dcc572995d1b73b5dae6229ec",
+    "tflm_component_version": "1.4.0",
+    "trial_id": "formal_espnn141_esp32s3_r01_o009_std_conv_32_int8",
+    "trial_status": "pass",
+    "warmup_count": "25",
+    "window_target_ms": "10000"
+  },
+  "maximum_phase_duration_difference_ms": 7.104999999999563,
+  "measurement_boundary": "ESP32 USB-C input after INA226 shunt",
+  "model": "std_conv_32",
+  "monitor_state_end": {
+    "hwmon_path": "/sys/devices/platform/soc/fe804000.i2c/i2c-1/1-0040/hwmon/hwmon2",
+    "name": "ina226",
+    "shunt_resistor_uohm": 2000,
+    "update_interval_ms": 9
+  },
+  "monitor_state_start": {
+    "hwmon_path": "/sys/devices/platform/soc/fe804000.i2c/i2c-1/1-0040/hwmon/hwmon2",
+    "name": "ina226",
+    "shunt_resistor_uohm": 2000,
+    "update_interval_ms": 9
+  },
+  "phase": "measurement",
+  "phase_duration_crosscheck": {
+    "active": {
+      "absolute_difference_ms": 0.08704699999907461,
+      "firmware_duration_ms": 10023.354,
+      "pi_gpio_duration_ms": 10023.266953
+    },
+    "post_idle": {
+      "absolute_difference_ms": 6.625,
+      "firmware_duration_ms": 10006.625,
+      "pi_gpio_duration_ms": 10000.0
+    },
+    "pre_idle": {
+      "absolute_difference_ms": 7.104999999999563,
+      "firmware_duration_ms": 10007.105,
+      "pi_gpio_duration_ms": 10000.0
+    }
+  },
+  "phase_duration_crosscheck_interpretation": "Pi GPIO timestamps define integration; active-duration disagreement must not exceed one INA226 update interval",
+  "plan": {
+    "execution_order": 9,
+    "firmware_command": "RUN formal_espnn141_esp32s3_r01_o009_std_conv_32_int8 std_conv_32 25 5000 10000",
+    "model": "std_conv_32",
+    "notes": "Frozen ESP32 schedule; schedule_sha256=ed4e06d5b858cbd71dad6bbf01a4f4245fed302342757afb484463696c2297a9",
+    "phase": "measurement",
+    "precision": "int8",
+    "repeat_index": 1,
+    "serial_baud": 115200,
+    "serial_port": "/dev/cu.usbmodem5C4C2035211",
+    "settle_s": 5.0,
+    "trial_id": "formal_espnn141_esp32s3_r01_o009_std_conv_32_int8",
+    "warmup_count": 25,
+    "window_s": 10.0
+  },
+  "power_analysis": {
+    "auxiliary_read_errors": 0,
+    "maximum_power_poll_gap_ms": 12.725647,
+    "mean_power_poll_gap_ms": 2.385190241261519,
+    "minimum_bus_voltage_V": 5.2,
+    "p95_power_poll_gap_ms": 5.9587489,
+    "phases": {
+      "active": {
+        "duration_s": 10.023266953,
+        "energy_uJ": 4285530.572375,
+        "integration_point_count": 4152,
+        "mean_power_mW": 427.55825944477374
+      },
+      "post_idle": {
+        "duration_s": 10.0,
+        "energy_uJ": 2488271.248984375,
+        "integration_point_count": 4155,
+        "mean_power_mW": 248.8271248984375
+      },
+      "pre_idle": {
+        "duration_s": 10.0,
+        "energy_uJ": 2480536.0516718747,
+        "integration_point_count": 4286,
+        "mean_power_mW": 248.05360516718747
+      }
+    },
+    "power_poll_gaps_over_monitor_interval": 3,
+    "power_read_errors": 0,
+    "valid_power_observation_count": 12589
+  },
+  "precision": "int8",
+  "repeat_index": 1,
+  "results": {
+    "failed_inferences": 0,
+    "idle_power_drift_pct": 0.3118357141911599,
+    "inference_window_energy_uJ": 4285530.572375,
+    "matched_idle_energy_for_active_window_uJ": 2490184.1006246465,
+    "matched_idle_power_mW": 248.44036503281248,
+    "median_invoke_latency_ms": 44.224,
+    "net_energy_per_inference_uJ": 7944.010936948469,
+    "net_inference_window_energy_uJ": 1795346.471750354,
+    "p95_invoke_latency_ms": 44.24975,
+    "post_idle_power_mW": 248.8271248984375,
+    "pre_idle_power_mW": 248.05360516718747,
+    "successful_inferences": 226
+  },
+  "schema_version": 1,
+  "source_evidence": {
+    "power_summary": {
+      "path": "/Users/dvrvsimi/projects/research/mac-on-edge-study/platforms/esp32-s3/results/split_trials/pi/measurements/formal_espnn141_esp32s3_r01_o009_std_conv_32_int8/power_capture_summary.json",
+      "sha256": "67f82d4e902fc6d2041aa3ddfb95dd40fd7777128e022c455ef127124c9c0549"
+    },
+    "serial_summary": {
+      "path": "/Users/dvrvsimi/projects/research/mac-on-edge-study/platforms/esp32-s3/results/split_trials/mac/measurements/formal_espnn141_esp32s3_r01_o009_std_conv_32_int8/serial_trial_summary.json",
+      "sha256": "c4e288358b0ef0963ec9c6e6d7a0fc86f9073102c5269dddab3c47eb707bc79a"
+    }
+  },
+  "status": "complete",
+  "trial_id": "formal_espnn141_esp32s3_r01_o009_std_conv_32_int8",
+  "valid_trial": true,
+  "warnings": []
+}

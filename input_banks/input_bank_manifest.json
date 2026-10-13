@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-04",
+  "purpose": "Frozen ordered task-level input sequences for Raspberry Pi board-level energy and invoke-only latency trials.",
+  "selection_basis": "Canonical held-out evaluation/test representations from runs/canonical/artifacts/arrays; never training or quantization-calibration rows.",
+  "bank_size_policy": "120 examples per task: exact class/stratum balance, broad input diversity, compact transfer, and repeated cycling during 5-20 s pilot windows.",
+  "total_models": 43,
+  "total_artifacts": 86,
+  "precision_policy": "Every FP32/INT8 pair uses the same underlying float32 bank and order. Quantize each INT8 bank once before timing with that artifact input scale and zero point; clip to int8. Do not save one shared INT8 bank because scales differ by artifact.",
+  "runtime_policy": "Load/decompress the bank and prepare all reshaped/quantized views before pre-idle. File I/O and preprocessing are outside the measured active window. Reset the active-window sequence to index 0 and cycle modulo 120 in every repeat.",
+  "latency_policy": "Time interpreter.invoke() only. Input tensor assignment is not included in per-invocation latency. The energy runner must use one frozen, documented policy for input assignment throughout all conditions.",
+  "shape_policy": "The stored inputs are canonical task representations. Reshaping/channel insertion uses C order and occurs before timing; it does not change values or order.",
+  "input_sequence_hash_algorithm": "SHA-256 over ASCII edge-energy-input-sequence-v1\\0, NumPy dtype.str, NUL, compact JSON full bank shape, NUL, and C-contiguous input bytes. Labels and audit metadata are excluded.",
+  "banks": {
+    "cifar10": {
+      "file": "cifar10_measurement_bank.npz",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "seed": 202608041,
+      "source_split": "canonical CIFAR-10 test/evaluation split",
+      "source_input": "runs/canonical/artifacts/arrays/cifar_eval_x.npy",
+      "source_labels": "runs/canonical/artifacts/arrays/cifar_eval_y.npy",
+      "selection": "12 indices selected without replacement from each label 0-9, then globally permuted",
+      "selected_distribution": {
+        "0": 12,
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12,
+        "6": 12,
+        "7": 12,
+        "8": 12,
+        "9": 12
+      },
+      "canonical_input_shape": [
+        120,
+        32,
+        32,
+        3
+      ],
+      "model_ready_shapes": [
+        [
+          1,
+          32,
+          32,
+          3
+        ],
+        [
+          1,
+          3072
+        ]
+      ],
+      "shape_adaptation": "Use inputs[i:i+1] for image models; C-order reshape to (1,3072) for MLP models before timing.",
+      "model_count": 31,
+      "artifact_count": 62,
+      "models": [
+        "bottleneck_residual_12",
+        "bottleneck_residual_16",
+        "bottleneck_residual_20",
+        "bottleneck_residual_8",
+        "dw_conv_40",
+        "dw_conv_48",
+        "dw_conv_56",
+        "dw_conv_64",
+        "dw_conv_72",
+        "dw_conv_80",
+        "dw_conv_96",
+        "highres_lowchan_12",
+        "highres_lowchan_16",
+        "highres_lowchan_20",
+        "highres_lowchan_8",
+        "lowres_highchan_24",
+        "lowres_highchan_32",
+        "lowres_highchan_48",
+        "lowres_highchan_64",
+        "mlp_128",
+        "mlp_256",
+        "mlp_512",
+        "mlp_64",
+        "resnet8",
+        "std_conv_16",
+        "std_conv_20",
+        "std_conv_24",
+        "std_conv_28",
+        "std_conv_32",
+        "std_conv_36",
+        "std_conv_40"
+      ],
+      "input_dtype": "float32",
+      "input_count": 120,
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "input_value_summary": {
+        "minimum": -1.988240122795105,
+        "maximum": 2.1284992694854736,
+        "mean": 0.06095801293849945,
+        "sample_sd": 1.0332635641098022
+      },
+      "bank_file_sha256": "6557ba6eed794df1f4fe5edcc6a1c727274fe63e7d00ee31ac091e82842daedf",
+      "bank_file_size_bytes": 530311
+    },
+    "speech_commands": {
+      "file": "speech_commands_measurement_bank.npz",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "seed": 202608042,
+      "source_split": "canonical Speech Commands v0.02 12-class test MFCC representation",
+      "source_input": "runs/canonical/artifacts/arrays/kws_eval_x.npy",
+      "source_labels": "runs/canonical/artifacts/arrays/kws_eval_y.npy",
+      "class_names": [
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go",
+        "unknown",
+        "silence"
+      ],
+      "selection": "10 indices selected without replacement from each label 0-11, then globally permuted",
+      "selected_distribution": {
+        "yes": 10,
+        "no": 10,
+        "up": 10,
+        "down": 10,
+        "left": 10,
+        "right": 10,
+        "on": 10,
+        "off": 10,
+        "stop": 10,
+        "go": 10,
+        "unknown": 10,
+        "silence": 10
+      },
+      "canonical_input_shape": [
+        120,
+        49,
+        10
+      ],
+      "model_ready_shapes": [
+        [
+          1,
+          49,
+          10,
+          1
+        ],
+        [
+          1,
+          490
+        ]
+      ],
+      "shape_adaptation": "Add a trailing channel dimension for convolutional models; C-order reshape to (1,490) for the dense KWS model before timing.",
+      "model_count": 10,
+      "artifact_count": 20,
+      "models": [
+        "dense_bottleneck_kws",
+        "ds_cnn",
+        "kws_dw_conv_40",
+        "kws_dw_conv_48",
+        "kws_dw_conv_56",
+        "kws_dw_conv_64",
+        "kws_std_conv_20",
+        "kws_std_conv_24",
+        "kws_std_conv_28",
+        "kws_std_conv_32"
+      ],
+      "input_dtype": "float32",
+      "input_count": 120,
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "input_value_summary": {
+        "minimum": -123.5696792602539,
+        "maximum": 33.04663848876953,
+        "mean": -1.8906207084655762,
+        "sample_sd": 8.940488815307617
+      },
+      "bank_file_sha256": "142775834e26915540bac255d65ab3246381069fd984948cdfab174f21d63a64",
+      "bank_file_size_bytes": 220498
+    },
+    "vww": {
+      "file": "vww_measurement_bank.npz",
+      "input_sequence_id": "vww_test_class_and_difficulty_balanced_n120_seed202608043_v1",
+      "seed": 202608043,
+      "source_split": "canonical VWW-style COCO 2014 validation-image test subset",
+      "source_input": "runs/canonical/artifacts/arrays/vww_x_test.npy",
+      "source_labels": "runs/canonical/artifacts/arrays/vww_y_test.npy",
+      "source_ids": "runs/canonical/artifacts/arrays/vww_test_image_ids.npy",
+      "selection": "Without replacement: 30 each from the two negative strata and 15 each from four positive person-size strata, then globally permuted.",
+      "selected_distribution": {
+        "negative_no_person": 30,
+        "negative_subthreshold_person": 30,
+        "positive_large_person": 15,
+        "positive_medium_person": 15,
+        "positive_small_person": 15,
+        "positive_tiny_person": 15
+      },
+      "selected_class_distribution": {
+        "no_person": 60,
+        "person": 60
+      },
+      "canonical_input_shape": [
+        120,
+        96,
+        96,
+        3
+      ],
+      "model_ready_shapes": [
+        [
+          1,
+          96,
+          96,
+          3
+        ]
+      ],
+      "shape_adaptation": "Use inputs[i:i+1] without reshaping.",
+      "model_count": 1,
+      "artifact_count": 2,
+      "models": [
+        "mobilenetv2_tiny_vww"
+      ],
+      "input_dtype": "float32",
+      "input_count": 120,
+      "input_sequence_sha256": "a067a3b9a4b0a6b7ed2b98f3a759937d94b555baad03598b87a019b3ea9b82f8",
+      "input_value_summary": {
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "mean": 0.43475866317749023,
+        "sample_sd": 0.2777726650238037
+      },
+      "bank_file_sha256": "4074d082b1590eae23b576f1a4f3dbeefd2f9d5352559ad7b7200b972571d013",
+      "bank_file_size_bytes": 4117964
+    },
+    "toyadmos": {
+      "file": "toyadmos_measurement_bank.npz",
+      "input_sequence_id": "toyadmos_test_clip_label_machine_balanced_n120_seed202608044_v1",
+      "seed": 202608044,
+      "source_split": "canonical normalized ToyADMOS ToyCar test vectors",
+      "source_input": "runs/canonical/artifacts/arrays/toyadmos_x_test.npy",
+      "source_clip_metadata": [
+        "toyadmos_clip_starts.npy",
+        "toyadmos_clip_ends.npy",
+        "toyadmos_clip_labels.npy",
+        "toyadmos_clip_files.npy"
+      ],
+      "selection": "15 distinct clips selected without replacement from each normal/anomaly x machine-ID 01-04 stratum; one window selected uniformly within each clip; then globally permuted.",
+      "selected_distribution": {
+        "anomaly_id_01": 15,
+        "anomaly_id_02": 15,
+        "anomaly_id_03": 15,
+        "anomaly_id_04": 15,
+        "normal_id_01": 15,
+        "normal_id_02": 15,
+        "normal_id_03": 15,
+        "normal_id_04": 15
+      },
+      "canonical_input_shape": [
+        120,
+        640
+      ],
+      "model_ready_shapes": [
+        [
+          1,
+          640
+        ]
+      ],
+      "shape_adaptation": "Use inputs[i:i+1] without reshaping.",
+      "model_count": 1,
+      "artifact_count": 2,
+      "models": [
+        "fc_autoencoder_toyadmos"
+      ],
+      "input_dtype": "float32",
+      "input_count": 120,
+      "input_sequence_sha256": "75f35f24960005ad241f4f0d3962325cbe7c772fa8255e945ec94f188a7a9b47",
+      "input_value_summary": {
+        "minimum": -5.152895927429199,
+        "maximum": 4.472414493560791,
+        "mean": -0.07987015694379807,
+        "sample_sd": 0.993891716003418
+      },
+      "bank_file_sha256": "b9acdc8739f71772889bc96d04edd9e0f9ed51b013c175a04348d18355ebb2a6",
+      "bank_file_size_bytes": 288064
+    }
+  },
+  "source_artifacts": {
+    "data/raw/coco2014/annotations/instances_val2014.json": {
+      "sha256": "e1b4d1bc54906827b1a029981b1c77f2088bd4462569b7615db7929070c3ab47",
+      "size_bytes": 160682675
+    },
+    "runs/canonical/artifacts/arrays/cifar_eval_x.npy": {
+      "sha256": "0da6149aea24b797b78698026736e03f400dd8b683b5c33b8b20a4f6a11be07b",
+      "size_bytes": 122880128
+    },
+    "runs/canonical/artifacts/arrays/cifar_eval_y.npy": {
+      "sha256": "fc48d9ecfdbeacce2dacf004498170f2df12e75e3485475017d2663b587a92f3",
+      "size_bytes": 80128
+    },
+    "runs/canonical/artifacts/arrays/kws_eval_x.npy": {
+      "sha256": "38b91def752f4ba5c7af9a01b3297ebaa9746cebd93613760d2ce5d35fbc1200",
+      "size_bytes": 9580608
+    },
+    "runs/canonical/artifacts/arrays/kws_eval_y.npy": {
+      "sha256": "ba0945b9ceb5f703a10558606da5b02dfc0cb9b5cb834d2361f528aef06d29c3",
+      "size_bytes": 39232
+    },
+    "runs/canonical/artifacts/arrays/toyadmos_clip_ends.npy": {
+      "sha256": "af764d8578bf6ea7e8c52e858a3fa4dda3acf13a7832d14f5b426ffba3ea6510",
+      "size_bytes": 19800
+    },
+    "runs/canonical/artifacts/arrays/toyadmos_clip_files.npy": {
+      "sha256": "78987f6ece52ddcdac34b7d77fcddae56405ff31b66d2cf307cefa6acb03a6dd",
+      "size_bytes": 249727
+    },
+    "runs/canonical/artifacts/arrays/toyadmos_clip_labels.npy": {
+      "sha256": "a8ff807c5ebb3a56fd487234f5189b1fa40cf6e53180fb66e8e06bea3a671727",
+      "size_bytes": 19800
+    },
+    "runs/canonical/artifacts/arrays/toyadmos_clip_starts.npy": {
+      "sha256": "14bd03032c1a4e710361ef60b5594c47edac162bf5d171ab1b2bb4b247360dda",
+      "size_bytes": 19800
+    },
+    "runs/canonical/artifacts/arrays/toyadmos_x_test.npy": {
+      "sha256": "b43d079a27a635b3a1b2d72067732324591358f5685236e1d918e6b08d6c9708",
+      "size_bytes": 2140313728
+    },
+    "runs/canonical/artifacts/arrays/vww_test_image_ids.npy": {
+      "sha256": "07963d6f0045a78c8e15a6683ce8fdf1c165e46064177bd125d0d8fcc3279782",
+      "size_bytes": 16128
+    },
+    "runs/canonical/artifacts/arrays/vww_x_test.npy": {
+      "sha256": "0408311a5e6bb65700b3a3818b3cab54de6f9296cfbdd2cbff0d529f6b796466",
+      "size_bytes": 221184128
+    },
+    "runs/canonical/artifacts/arrays/vww_y_test.npy": {
+      "sha256": "7cfce6b9a5d579187520a78277692f5a8d66e879a6468abe1ea017be40f5d6a7",
+      "size_bytes": 16128
+    }
+  }
+}

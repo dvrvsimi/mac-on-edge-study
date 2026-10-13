@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "canonical_pipeline": "before_hardware_pipeline.ipynb",
+  "noncanonical_notebooks": {
+    "before_hardware_pipeline_with_outputs.ipynb": "Historical execution snapshot. Its source differs from the canonical notebook and must not be used to regenerate paper results.",
+    "data_prep_guide.ipynb": "Explanatory guide, not part of the canonical experimental pipeline."
+  },
+  "random_seed": 42,
+  "pretrained_weights_policy": {
+    "mobilenetv2_tiny_vww": {
+      "required_source": "Keras MobileNetV2 ImageNet weights",
+      "keras_arguments": {
+        "architecture": "MobileNetV2",
+        "alpha": 0.35,
+        "include_top": false,
+        "weights": "imagenet"
+      },
+      "expected_weight_filename": "mobilenet_v2_weights_tf_dim_ordering_tf_kernels_0.35_96_no_top.h5",
+      "source_url": "https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_0.35_96_no_top.h5",
+      "expected_sha256": "0fafa66a891086408fdeb082ae06e6600daf3266cc642e4f5154d5ba3babe3d1",
+      "failure_policy": "fail_closed",
+      "canonical_artifact_status": "The completed canonical training record identifies the ImageNet weight file and its verified SHA-256."
+    }
+  },
+  "datasets": {
+    "cifar10": {
+      "version": "CIFAR-10 Python/Keras distribution",
+      "source": "keras.datasets.cifar10.load_data",
+      "source_url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+      "download_mirrors": [
+        "https://huggingface.co/Peyiloo/peyiloo/resolve/main/cifar-10-python.tar.gz?download=true"
+      ],
+      "expected_size_bytes": 170498071,
+      "expected_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+      "split_policy": "Official 10,000-image test split; seeded 45,000/5,000 partition of the official training split; channel-normalization statistics fitted on the 45,000-example model-fitting partition only."
+    },
+    "speech_commands": {
+      "version": "v0.02",
+      "source_url": "http://download.tensorflow.org/data/speech_commands_v0.02.tar.gz",
+      "archive_path": "data/raw/speech_commands_v0.02.tar.gz",
+      "expected_size_bytes": 2428923189,
+      "expected_sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+      "split_policy": "Official validation_list.txt and testing_list.txt speaker-disjoint lists; remaining files form training. Unknown and silence policies are recorded in data/arrays/kws_summary.json."
+    },
+    "visual_wake_words_style": {
+      "version": "COCO 2014-derived custom balanced subset",
+      "source_url": "http://images.cocodataset.org/annotations/annotations_trainval2014.zip",
+      "archive_path": "data/raw/coco2014/annotations_trainval2014.zip",
+      "expected_size_bytes": 252872794,
+      "expected_sha256": "031296bbc80c45a1d1f76bf9a90ead27e94e99ec629208449507a4917a3bf009",
+      "split_policy": "COCO train2014 supplies training images. Disjoint custom validation and test subsets are sampled from val2014. This is VWW-style, not an official MLPerf Tiny split."
+    },
+    "toyadmos_toycar": {
+      "version": "Zenodo record 3678171 / DCASE 2020 Task 2 development data",
+      "source_url": "https://zenodo.org/records/3678171",
+      "archive_path": "data/raw/toyadmos/dev_data_ToyCar.zip",
+      "expected_sha256": "f9ba027260be6daad6203d3d2491949cd0b78c9cb20ca52529ef955377536617",
+      "split_policy": "Canonical arrays use a seeded 90/10 source-file-level split stratified by ToyCar machine ID before overlapping-window extraction. Legacy arrays used a vector-level split and are not final evidence."
+    }
+  },
+  "artifact_groups": {
+    "training_histories": "runs/canonical/artifacts/training_history/*.json",
+    "deployment_models": "runs/canonical/artifacts/tflite/*.tflite",
+    "calibration_indices": "runs/canonical/artifacts/tables/*_representative_indices.npy",
+    "dataset_arrays": "runs/canonical/artifacts/arrays/*",
+    "generated_tables": "runs/canonical/artifacts/tables/*.csv",
+    "generated_manifests": "runs/canonical/artifacts/tables/*.json",
+    "generated_figures": "runs/canonical/artifacts/figures/*"
+  },
+  "externally_retained_artifacts": {
+    "trained_model_checkpoints": {
+      "canonical_generation_path": "runs/canonical/artifacts/models/*.keras",
+      "retention_location": "mac-on-edge-evidence/training/canonical-model-checkpoints/",
+      "file_count": 43,
+      "public_repository_policy": "Excluded from Git; the exact TensorFlow Lite deployment artifacts remain in the public repository."
+    }
+  }
+}

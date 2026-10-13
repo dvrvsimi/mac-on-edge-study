@@ -1,0 +1,141 @@
+schema_version = 1
+
+[host]
+# Networking is used between blocks for review, but the Wi-Fi radio is disabled
+# before every formal measurement session so address renewal and dispatcher
+# activity cannot enter the adjacent-idle or active power windows.
+wifi_interface = "wlan0"
+required_wifi_radio_state = "disabled"
+required_wifi_interface_operstate = "down"
+network_policy = "Wi-Fi may be enabled between blocks; close networked applications and disable the Wi-Fi radio before measurement, then re-enable it only after the session exits"
+
+[artifacts]
+model_directory = "models"
+tflite_manifest = "tables/tflite_manifest.json"
+input_manifest = "input_banks/input_bank_manifest.json"
+deployment_report = "metadata/deployment_smoke_report.json"
+smoke_script = "scripts/smoke_test_artifacts.py"
+runner_script = "scripts/run_inference_trial.py"
+logger_script = "scripts/measure_power.py"
+session_controller_script = "scripts/run_measurement_session.py"
+host_preparation_script = "prepare_measurement_host.py"
+formal_schedule = "schedules/formal_rpi4_three_repeats.csv"
+trial_template = "tables/measurement_trials_formal.csv"
+require_manifest_hash_match = true
+
+[runtime]
+implementation = "ai-edge-litert"
+version = "2.1.6"
+backend = "XNNPACK"
+threads = 1
+inference_cpu_affinity = [3]
+logger_cpu_affinity = [2]
+cpu_governor = "performance"
+cpu_frequency_khz = 1800000
+timebase = "CLOCK_MONOTONIC"
+
+[monitor]
+model = "INA226"
+driver = "ina2xx"
+i2c_bus = 1
+i2c_address = 0x40
+require_address_confirmation_before_activation = true
+shunt_resistor_uohm = 2000
+update_interval_requested_ms = 9
+update_interval_actual_ms = 9
+require_update_interval_readback = true
+# External multi-point and zero-current calibration are not readiness gates for
+# this within-platform comparative study. Their absence must remain disclosed.
+require_external_calibration = false
+external_calibration_performed = false
+absolute_energy_traceable = false
+raw_power_source = "power1_input"
+raw_voltage_source = "in1_input"
+raw_current_source = "curr1_input"
+sensor_poll_interval_ms = 2
+auxiliary_voltage_current_poll_interval_ms = 20
+platform_poll_interval_ms = 200
+current_scale_policy = "nominal 0.002-ohm R002 shunt with no fitted correction; absolute traceability is not claimed and additional shunt sensitivity work is deferred"
+zero_current_characterization_performed = true
+zero_current_offset_mA = -0.070000
+current_offset_applied = false
+zero_offset_policy = "completed four final-condition 3.3-V Arduino Nano zero-load repeats: repeat-level mean -0.070000 mA across 16000 valid samples, with no read errors or systematic within-run drift; retain for audit and apply no offset correction"
+require_zero_offset_disclosure = true
+require_reference_voltage_check = true
+reference_voltage_check_status = "complete: three non-simultaneous 5.03-V loaded Pi-input readings at module terminals; plausibility evidence only"
+calibration_grounding_status = "sufficient for within-platform comparative inference measurement; absolute energy is not traceably calibrated"
+
+[trial]
+idle_match_policy = "same_duration_immediately_adjacent"
+logger_lead_s = 0.25
+logger_trail_s = 0.25
+logger_overrun_margin_s = 2.0
+require_raw_power_log = true
+require_raw_latency_log = true
+require_sample_timestamps = true
+require_randomized_trial_order = true
+energy_integration_method = "trapezoidal_power_over_actual_monotonic_timestamps"
+net_energy_formula = "active_energy - adjacent_idle_power * active_duration"
+per_inference_formula = "net_energy / successful_inference_count"
+require_pre_and_post_idle = true
+require_input_sequence_sha256 = true
+require_invocation_failure_count = true
+
+[validity]
+require_throttled_start_hex = "0x0"
+require_throttled_end_hex = "0x0"
+require_governor_match = true
+require_frequency_match = true
+require_affinity_match = true
+require_complete_power_samples = true
+temperature_start_policy = "upper_bound_only; no lower bound"
+temperature_start_max_c = 55.0
+temperature_end_max_c = 63.0
+max_abs_idle_power_drift_pct = 5.0
+# Two INA226 update intervals. All 15 controlled repeatability/architecture
+# pilots were below 6.5 ms, so this permits one delayed update without allowing
+# long interpolation across the active/idle trace.
+max_power_poll_gap_ms = 18.0
+# Auxiliary voltage/current is requested every 20 ms and platform state every
+# 200 ms. These three-update limits detect missing coverage even when a read did
+# not raise an explicit error.
+max_auxiliary_poll_gap_ms = 60.0
+max_platform_poll_gap_ms = 600.0
+require_zero_measured_auxiliary_errors = true
+require_zero_measured_platform_errors = true
+minimum_bus_voltage_v = 4.90
+
+[cooling]
+configuration = "same external fan stationed directly beside the Raspberry Pi 4 for every run"
+pretrial_max_c = 48.0
+stable_duration_s = 60.0
+poll_interval_s = 5.0
+maximum_wait_s = 1800.0
+
+[pilot_required]
+temperature_start_policy = "upper_bound_only_at_or_below_55_C"
+cooling_configuration = "fixed_fan_position; at_or_below_48_C_for_60_continuous_seconds"
+settle_duration_s = 5.0
+active_batch_target_s = 10.0
+warmup_count = 25
+shunt_value_policy = "nominal_0.002_ohm_no_fitted_calibration_correction"
+pilot_current_range_for_ti_error_tool = "deferred; not a formal-run validity gate and not used to correct measurements"
+
+[analysis]
+status = "frozen_before_restarted_formal_measurement"
+primary_outcome = "condition mean net_energy_per_inference_uJ across technically valid trials"
+primary_predictor = "MACs"
+primary_competing_predictor = "estimated_parameter_bytes=params_times_4_for_fp32_or_1_for_int8"
+primary_scale = "linear outcome; continuous predictors standardized within precision"
+primary_model = "separate FP32 and INT8 regressions: net_energy_per_inference_uJ ~ standardized_MACs + standardized_estimated_parameter_bytes + task_fixed_effects"
+confidence_interval_method = "10000-replicate family-cluster bootstrap percentile 95% intervals; resample model families and retain all widths/precisions within sampled families"
+primary_pair_multiplicity = "Holm correction across four confirmatory contrasts: two primary architecture pairs times two precisions"
+sensitivity_pair_multiplicity = "Benjamini-Hochberg 5% FDR across sixteen exploratory contrasts: eight sensitivity pairs times two precisions"
+primary_pair_count = 2
+sensitivity_pair_count = 8
+trial_repeat_policy = "three scheduled attempts per condition; no outcome-based replacement or outlier exclusion"
+invalid_trial_policy = "retain every invalid attempt; exclude only by frozen technical validity rules; no imputation"
+failed_deployment_policy = "retain and report every failed artifact deployment; exclude it from energy regression because no outcome exists; do not substitute another model"
+negative_net_energy_policy = "retain finite negative estimates without clipping or validity exclusion; report them as below-idle estimates and include them in linear primary analyses"
+minimum_valid_trials_for_condition_summary = 2
+exploratory_scale_sensitivity = "log-log analyses only for positive condition means, explicitly secondary"

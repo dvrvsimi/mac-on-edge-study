@@ -1,0 +1,48 @@
+{
+  "artifact_set": "Raspberry Pi 4 formal-result analysis",
+  "generated_on": "2026-08-27",
+  "analysis_seed": 20260827,
+  "family_cluster_bootstrap_replicates": 10000,
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "3.0.4",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.0"
+  },
+  "sources": {
+    "results/raspberry-pi/measurement_trials_formal.csv": "d27d66065228e7ce36461f1ba9e8ce4fcf31558237fccc59edb4665049a3d136",
+    "runs/canonical/artifacts/tables/complexity_table.csv": "18413cec16a34e260c75b23e78950e721eeb73ac254840f4aab6d7cc617c1fb8",
+    "runs/canonical/artifacts/tables/tflite_manifest.json": "05b4db6214e5e06b0c9eb0b2526e23efc5990bee4f6b397ac7eb03008e067aab",
+    "runs/canonical/artifacts/tables/static_runtime_shape_profile_int8.csv": "859f7de388ecdec95882110d51b3f25ca4bc8eabd9996beeaf4a9ae62b1c2b2e",
+    "analysis/raspberry-pi/analysis_plan.md": "5d1f588521583bb4fe6cee51424602126f568f253d7bec3cb4a45c63d5350f0d",
+    "platforms/raspberry-pi/measurement_controls.toml": "f1a3d0f28e911760652d8b09782f64f3e6e6e2a256fba6a4f35c01e976c6acbb"
+  },
+  "outputs": {
+    "analysis/raspberry-pi/README.md": "574e5bfbbd166d0567921f80ebc2751092a558df4a6cc4168f81e0df691f1734",
+    "analysis/raspberry-pi/figures/rpi4_energy_vs_latency.png": "10b332b196838706b7c8300e622bce4f7b725e0a603738c1bcc5c00bd6267755",
+    "analysis/raspberry-pi/figures/rpi4_energy_vs_macs.png": "1a8a8f0c63e731cf86124abfb2ed473b6abc86558b4ceabac4a33a056d23af93",
+    "analysis/raspberry-pi/figures/rpi4_energy_vs_static_bytes.png": "e4cfdbb7c19027c1dad8c984707d0b25980116fddc49531164578c283f0680af",
+    "analysis/raspberry-pi/figures/rpi4_fp32_vs_int8_energy.png": "d0f71ed0697e0742979a49cc1c81092fda841ad8c16602e53ac150b3bc7d3a04",
+    "analysis/raspberry-pi/figures/rpi4_primary_near_mac_pairs.png": "7a810816323a743eaadf8749289cfc9d27672b9c3721c17d13cdd89f14279c8c",
+    "analysis/raspberry-pi/figures/rpi4_repeatability.png": "8063183b5ccac0e4e78a279dde28294b8b3d3c5ab1555e437042ce3423d6208e",
+    "analysis/raspberry-pi/tables/rpi4_condition_summary.csv": "f4eaa58c4f00f6a196e4b828506c69efd862705f072b27a99e78e1f8abc7470d",
+    "analysis/raspberry-pi/tables/rpi4_correlations.csv": "fd448dbcfee8e59a7ef9048fe405f87a87629c9f31684c24217182c9b31d2e20",
+    "analysis/raspberry-pi/tables/rpi4_family_bootstrap_draws.npz": "8e3fb93dc164a49757f9384a394cb834f8f49fe15c8237b71c931641dbae37a5",
+    "analysis/raspberry-pi/tables/rpi4_family_sensitivity.csv": "4d9acb573a76850d645515ccf06be2eb5460d82d6098bf336a195947104179da",
+    "analysis/raspberry-pi/tables/rpi4_log_residual_sensitivity.csv": "383e1340825b056c34a9b744dc95659c0700a2026137559ae7a337c0aa4c842b",
+    "analysis/raspberry-pi/tables/rpi4_measurement_quality_summary.csv": "71b99eee2d561104906ff455ac018004fc9576c461cde1a0526963e28b75122e",
+    "analysis/raspberry-pi/tables/rpi4_precision_comparison_by_model.csv": "caaa16f4f2ebc70be6184b3f409ddfc631eab449beb4dae393b284a945691a4e",
+    "analysis/raspberry-pi/tables/rpi4_precision_summary.csv": "e2e5fbef800da01dcd22fc7d1e1577a19303dd5a5e0ab6823e124a52549447d2",
+    "analysis/raspberry-pi/tables/rpi4_primary_near_mac_pairs.csv": "994e52b6f12f2f8f12a294577422878060a699e18ac5e620d09800207727d171",
+    "analysis/raspberry-pi/tables/rpi4_regression_fp32.csv": "6a8ee1bc760cd893b6a3690b4aecfa065b812940f0a4407aa9001c03f06a34ab",
+    "analysis/raspberry-pi/tables/rpi4_regression_int8.csv": "d48c9c1ef4f8e01922547c96b86a0b555b1e3ccfc682314f12e7d4d100d6afbb",
+    "analysis/raspberry-pi/tables/rpi4_sensitivity_near_mac_pairs.csv": "b029b40753f31d2bf6a43f815800927119ec1a3d7b2f2684a7219d093aade242"
+  },
+  "interpretation_limits": [
+    "The three trials per condition are technical repetitions, not independent models.",
+    "Family-cluster intervals quantify sensitivity to the sampled architecture families in this corpus.",
+    "The INA226 measurements are nominal and not traceably calibrated in absolute energy.",
+    "The Raspberry Pi analysis should be interpreted together with the separate cross-platform analysis."
+  ]
+}

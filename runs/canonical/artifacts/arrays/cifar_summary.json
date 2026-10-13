@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "source_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "seed": 42,
+  "split_policy": "seeded 45000/5000 split before fitting channel normalization",
+  "train_count": 45000,
+  "val_count": 5000,
+  "test_count": 10000
+}

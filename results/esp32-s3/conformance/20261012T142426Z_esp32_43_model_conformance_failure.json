@@ -1,0 +1,12 @@
+{
+  "completed_model_count": 0,
+  "completed_sample_count": 0,
+  "desktop_kernel_mode": "tflite_builtin_reference",
+  "exception_message": "[Errno 1] could not open port /dev/cu.usbmodem5C4C2035211: [Errno 1] Operation not permitted: '/dev/cu.usbmodem5C4C2035211'",
+  "exception_type": "SerialException",
+  "failed_at_utc": "2026-10-12T14:24:26.985600+00:00",
+  "purpose": "Preserve a failed ESP32 conformance-workflow attempt",
+  "raw_uart_log": "results/esp32-s3/conformance/20261012T142426Z_esp32_43_model_conformance_uart.txt",
+  "schema_version": 2,
+  "started_at_utc": "2026-10-12T14:24:26.985236+00:00"
+}

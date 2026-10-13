@@ -1,0 +1,7 @@
+static_metric,spearman_corr_with_quality
+MACs,0.20144971307762005
+BOPs,0.20144971307762005
+model_size_KB,0.15372999093929327
+activation_output_bytes,0.3154636061612806
+estimated_activation_rw_bytes,0.3154636061612806
+non_mac_ops,0.29920310774180425

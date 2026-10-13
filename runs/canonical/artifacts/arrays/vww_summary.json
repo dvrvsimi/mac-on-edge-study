@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "source": "COCO 2014 local train/val images and annotations, Visual Wake Words-style labels",
+  "input_shape": [
+    96,
+    96,
+    3
+  ],
+  "person_area_threshold_fraction": 0.005,
+  "max_train_per_class": 8000,
+  "max_val_per_class": 1000,
+  "max_test_per_class": 1000,
+  "selected_images": {
+    "train": 16000,
+    "val": 2000,
+    "test": 2000,
+    "total": 20000
+  },
+  "stratum_distribution": {
+    "train": {
+      "negative_no_person": 4000,
+      "negative_subthreshold_person": 4000,
+      "positive_large_person": 2000,
+      "positive_medium_person": 2000,
+      "positive_small_person": 2000,
+      "positive_tiny_person": 2000
+    },
+    "val": {
+      "negative_no_person": 500,
+      "negative_subthreshold_person": 500,
+      "positive_large_person": 250,
+      "positive_medium_person": 250,
+      "positive_small_person": 250,
+      "positive_tiny_person": 250
+    },
+    "test": {
+      "negative_no_person": 500,
+      "negative_subthreshold_person": 500,
+      "positive_large_person": 250,
+      "positive_medium_person": 250,
+      "positive_small_person": 250,
+      "positive_tiny_person": 250
+    }
+  },
+  "class_distribution": {
+    "train": {
+      "no_person": 8000,
+      "person": 8000
+    },
+    "val": {
+      "no_person": 1000,
+      "person": 1000
+    },
+    "test": {
+      "no_person": 1000,
+      "person": 1000
+    }
+  }
+}

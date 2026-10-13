@@ -1,0 +1,37 @@
+{
+  "captured_at_utc": "2026-07-26T12:13:32.928583+00:00",
+  "hostname": "daras-MacBook-Pro.local",
+  "locale": "C.UTF-8",
+  "machine": "arm64",
+  "packages": {
+    "ipykernel": "7.3.0",
+    "jupyterlab": "4.6.2",
+    "keras": "3.15.0",
+    "librosa": "0.11.0",
+    "matplotlib": "3.11.0",
+    "nbclient": "0.11.0",
+    "nbformat": "5.10.4",
+    "notebook": "7.6.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.4",
+    "pillow": "12.3.0",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.17.1",
+    "soundfile": "0.14.0",
+    "tensorflow": "2.21.0"
+  },
+  "platform": "macOS-26.4.1-arm64-arm-64bit",
+  "processor": "arm",
+  "python_executable": "/Users/dvrvsimi/projects/research/hardware/.venv-canonical/bin/python",
+  "python_implementation": "CPython",
+  "python_version": "3.11.15",
+  "release": "25.4.0",
+  "source_control": {
+    "available": false,
+    "commit": null,
+    "dirty": null,
+    "note": "No Git repository contains the hardware directory; the canonical notebook SHA-256 is the source identifier."
+  },
+  "system": "Darwin",
+  "timezone": null
+}

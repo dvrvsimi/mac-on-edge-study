@@ -1,0 +1,546 @@
+#!/usr/bin/env python3
+"""Build deterministic ESP32 flash images from the frozen research artifacts."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import struct
+from pathlib import Path
+
+import numpy as np
+import tensorflow as tf
+
+
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+HARDWARE_DIR = Path(__file__).resolve().parents[3]
+MODEL_DIR = HARDWARE_DIR / "runs/canonical/artifacts/tflite"
+INPUT_DIR = HARDWARE_DIR / "input_banks"
+INPUT_MANIFEST_PATH = INPUT_DIR / "input_bank_manifest.json"
+OUTPUT_DIR = PROJECT_DIR / "flash_assets"
+REFERENCE_HEADER_PATH = PROJECT_DIR / "main/generated_smoke_reference.h"
+CATALOG_HEADER_PATH = PROJECT_DIR / "main/generated_model_catalog.h"
+
+MODEL_PARTITION_CAPACITY = 0x700000
+INPUT_PARTITION_CAPACITY = 0x400000
+DATA_OFFSET = 4096
+ALIGNMENT = 16
+
+HEADER = struct.Struct("<8sIIII32s")
+MODEL_ENTRY = struct.Struct("<48sII32s")
+INPUT_ENTRY = struct.Struct("<32sIIIII4Ifi32s32s")
+
+MODEL_MAGIC = b"EEMDL001"
+INPUT_MAGIC = b"EEINP001"
+BUNDLE_VERSION = 1
+
+SMOKE_MODEL = "std_conv_32"
+SMOKE_TASK = "cifar10"
+SMOKE_SAMPLE_INDEX = 0
+
+
+def sha256_bytes(data: bytes) -> bytes:
+    return hashlib.sha256(data).digest()
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def align(value: int, alignment: int = ALIGNMENT) -> int:
+    return (value + alignment - 1) // alignment * alignment
+
+
+def fixed_string(value: str, width: int) -> bytes:
+    encoded = value.encode("utf-8")
+    if len(encoded) >= width:
+        raise ValueError(f"{value!r} does not fit in a {width}-byte field")
+    return encoded + b"\0" * (width - len(encoded))
+
+
+def input_contract(model_path: Path) -> dict[str, object]:
+    interpreter = tf.lite.Interpreter(model_path=str(model_path))
+    input_detail = interpreter.get_input_details()[0]
+    if input_detail["dtype"] != np.int8:
+        raise ValueError(f"{model_path.name}: expected int8 input")
+    scale, zero_point = input_detail["quantization"]
+    if scale <= 0:
+        raise ValueError(f"{model_path.name}: invalid input scale {scale}")
+    shape = [int(value) for value in input_detail["shape"]]
+    return {
+        "shape": shape,
+        "elements": int(np.prod(shape)),
+        "scale": float(scale),
+        "zero_point": int(zero_point),
+    }
+
+
+def quantize_inputs(inputs: np.ndarray, scale: float, zero_point: int) -> np.ndarray:
+    quantized = np.rint(inputs.astype(np.float64) / scale + zero_point)
+    return np.clip(quantized, -128, 127).astype(np.int8)
+
+
+def build_bundle(
+    magic: bytes,
+    entry_struct: struct.Struct,
+    packed_entries: list[bytes],
+    payloads: list[bytes],
+    capacity: int,
+) -> bytes:
+    if len(packed_entries) != len(payloads):
+        raise ValueError("entry and payload counts differ")
+    index = b"".join(packed_entries)
+    if HEADER.size + len(index) > DATA_OFFSET:
+        raise ValueError("bundle index exceeds its reserved header area")
+
+    final_size = DATA_OFFSET
+    for payload in payloads:
+        final_size = align(final_size)
+        final_size += len(payload)
+    if final_size > capacity:
+        raise ValueError(
+            f"bundle needs {final_size} bytes but partition holds {capacity}"
+        )
+
+    header = HEADER.pack(
+        magic,
+        BUNDLE_VERSION,
+        len(packed_entries),
+        entry_struct.size,
+        DATA_OFFSET,
+        sha256_bytes(index),
+    )
+    image = bytearray(b"\xff" * final_size)
+    image[: HEADER.size] = header
+    image[HEADER.size : HEADER.size + len(index)] = index
+
+    offset = DATA_OFFSET
+    for payload in payloads:
+        offset = align(offset)
+        image[offset : offset + len(payload)] = payload
+        offset += len(payload)
+    return bytes(image)
+
+
+def generate_reference_header(
+    model_path: Path,
+    input_bytes: bytes,
+    input_scale: float,
+    input_zero_point: int,
+    input_sha256: str,
+) -> dict[str, object]:
+    interpreter = tf.lite.Interpreter(model_path=str(model_path))
+    interpreter.allocate_tensors()
+    input_detail = interpreter.get_input_details()[0]
+    output_detail = interpreter.get_output_details()[0]
+    input_shape = [int(value) for value in input_detail["shape"]]
+    output_shape = [int(value) for value in output_detail["shape"]]
+    sample_elements = int(np.prod(input_shape))
+    sample = np.frombuffer(input_bytes, dtype=np.int8, count=sample_elements)
+    interpreter.set_tensor(input_detail["index"], sample.reshape(input_shape))
+    interpreter.invoke()
+    output = np.asarray(interpreter.get_tensor(output_detail["index"]), dtype=np.int8)
+    output_values = [int(value) for value in output.reshape(-1)]
+    output_scale, output_zero_point = output_detail["quantization"]
+
+    def int_array(values: list[int]) -> str:
+        return ", ".join(str(value) for value in values)
+
+    header = f"""// Generated by tools/build_flash_bundles.py; do not hand-edit.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+namespace smoke_reference {{
+
+inline constexpr char kModelName[] = "{SMOKE_MODEL}";
+inline constexpr char kTaskName[] = "{SMOKE_TASK}";
+inline constexpr size_t kSampleIndex = {SMOKE_SAMPLE_INDEX}U;
+inline constexpr char kModelSha256[] = "{sha256_file(model_path)}";
+inline constexpr char kInputBankSha256[] = "{input_sha256}";
+inline constexpr float kInputScale = {input_scale:.17g}F;
+inline constexpr int kInputZeroPoint = {input_zero_point};
+inline constexpr int kInputShape[] = {{{int_array(input_shape)}}};
+inline constexpr int kInputDimensions = {len(input_shape)};
+inline constexpr float kOutputScale = {float(output_scale):.17g}F;
+inline constexpr int kOutputZeroPoint = {int(output_zero_point)};
+inline constexpr int kOutputShape[] = {{{int_array(output_shape)}}};
+inline constexpr int kOutputDimensions = {len(output_shape)};
+inline constexpr int8_t kHostOutput[] = {{{int_array(output_values)}}};
+
+}}  // namespace smoke_reference
+"""
+    REFERENCE_HEADER_PATH.write_text(header, encoding="utf-8")
+    return {
+        "model": SMOKE_MODEL,
+        "task": SMOKE_TASK,
+        "sample_index": SMOKE_SAMPLE_INDEX,
+        "input_shape": input_shape,
+        "input_scale": input_scale,
+        "input_zero_point": input_zero_point,
+        "output_shape": output_shape,
+        "output_scale": float(output_scale),
+        "output_zero_point": int(output_zero_point),
+        "host_output_int8": output_values,
+    }
+
+
+def generate_model_catalog_header(
+    model_records: list[dict[str, object]],
+    bank_records: list[dict[str, object]],
+    quantized_banks: dict[str, bytes],
+) -> list[dict[str, object]]:
+    """Generate sample-zero references for the complete ESP32 deployment sweep."""
+    bank_by_task = {str(record["task"]): record for record in bank_records}
+    references: list[dict[str, object]] = []
+    flattened_outputs: list[int] = []
+
+    for model_record in model_records:
+        model_name = str(model_record["model"])
+        task = str(model_record["task"])
+        model_path = MODEL_DIR / f"{model_name}_int8.tflite"
+        bank_record = bank_by_task[task]
+        sample_elements = int(bank_record["elements_per_sample"])
+        sample = np.frombuffer(
+            quantized_banks[task], dtype=np.int8, count=sample_elements
+        )
+
+        interpreter = tf.lite.Interpreter(model_path=str(model_path))
+        interpreter.allocate_tensors()
+        input_details = interpreter.get_input_details()
+        output_details = interpreter.get_output_details()
+        if len(input_details) != 1 or len(output_details) != 1:
+            raise ValueError(
+                f"{model_name}: sweep requires exactly one input and one output"
+            )
+        input_detail = input_details[0]
+        output_detail = output_details[0]
+        if input_detail["dtype"] != np.int8 or output_detail["dtype"] != np.int8:
+            raise ValueError(f"{model_name}: sweep requires INT8 input and output")
+        input_shape = [int(value) for value in input_detail["shape"]]
+        output_shape = [int(value) for value in output_detail["shape"]]
+        if len(input_shape) > 5 or len(output_shape) > 5:
+            raise ValueError(f"{model_name}: tensor rank exceeds firmware limit")
+        if int(np.prod(input_shape)) != sample_elements:
+            raise ValueError(f"{model_name}: input-bank sample size mismatch")
+
+        interpreter.set_tensor(input_detail["index"], sample.reshape(input_shape))
+        interpreter.invoke()
+        output = np.asarray(
+            interpreter.get_tensor(output_detail["index"]), dtype=np.int8
+        ).reshape(-1)
+        output_values = [int(value) for value in output]
+        input_scale, input_zero_point = input_detail["quantization"]
+        output_scale, output_zero_point = output_detail["quantization"]
+        output_offset = len(flattened_outputs)
+        flattened_outputs.extend(output_values)
+        references.append(
+            {
+                "model": model_name,
+                "task": task,
+                "model_sha256": str(model_record["sha256"]),
+                "input_shape": input_shape,
+                "input_scale": float(input_scale),
+                "input_zero_point": int(input_zero_point),
+                "output_shape": output_shape,
+                "output_scale": float(output_scale),
+                "output_zero_point": int(output_zero_point),
+                "output_offset": output_offset,
+                "output_count": len(output_values),
+                "host_output_int8": output_values,
+            }
+        )
+
+    def padded_shape(shape: list[int]) -> str:
+        values = shape + [0] * (5 - len(shape))
+        return "{" + ", ".join(str(value) for value in values) + "}"
+
+    output_literal = ", ".join(str(value) for value in flattened_outputs)
+    rows = []
+    for reference in references:
+        rows.append(
+            "    {"
+            f'"{reference["model"]}", "{reference["task"]}", '
+            f'"{reference["model_sha256"]}", '
+            f'{float(reference["input_scale"]):.17g}F, '
+            f'{int(reference["input_zero_point"])}, '
+            f'{len(reference["input_shape"])}, '
+            f'{padded_shape(reference["input_shape"])}, '
+            f'{float(reference["output_scale"]):.17g}F, '
+            f'{int(reference["output_zero_point"])}, '
+            f'{len(reference["output_shape"])}, '
+            f'{padded_shape(reference["output_shape"])}, '
+            f'{int(reference["output_offset"])}U, '
+            f'{int(reference["output_count"])}U'
+            "},"
+        )
+
+    header = f"""// Generated by tools/build_flash_bundles.py; do not hand-edit.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+namespace model_catalog {{
+
+struct Reference {{
+  const char* model_name;
+  const char* task_name;
+  const char* model_sha256;
+  float input_scale;
+  int input_zero_point;
+  int input_rank;
+  int input_shape[5];
+  float output_scale;
+  int output_zero_point;
+  int output_rank;
+  int output_shape[5];
+  size_t output_offset;
+  size_t output_count;
+}};
+
+inline constexpr int8_t kHostOutputs[] = {{{output_literal}}};
+
+inline constexpr Reference kReferences[] = {{
+{chr(10).join(rows)}
+}};
+
+inline constexpr size_t kReferenceCount =
+    sizeof(kReferences) / sizeof(kReferences[0]);
+
+}}  // namespace model_catalog
+"""
+    CATALOG_HEADER_PATH.write_text(header, encoding="utf-8")
+    return references
+
+
+def main() -> None:
+    manifest = json.loads(INPUT_MANIFEST_PATH.read_text(encoding="utf-8"))
+    banks = manifest["banks"]
+
+    expected_models: set[str] = set()
+    model_to_task: dict[str, str] = {}
+    for task, bank in banks.items():
+        for model_name in bank["models"]:
+            if model_name in expected_models:
+                raise ValueError(f"model appears in multiple banks: {model_name}")
+            expected_models.add(model_name)
+            model_to_task[model_name] = task
+
+    model_paths = sorted(MODEL_DIR.glob("*_int8.tflite"))
+    observed_models = {path.name.removesuffix("_int8.tflite") for path in model_paths}
+    if observed_models != expected_models:
+        raise ValueError(
+            "frozen model set mismatch; "
+            f"missing={sorted(expected_models - observed_models)}, "
+            f"extra={sorted(observed_models - expected_models)}"
+        )
+    if len(model_paths) != 43:
+        raise ValueError(f"expected 43 INT8 models, found {len(model_paths)}")
+
+    contracts = {
+        path.name.removesuffix("_int8.tflite"): input_contract(path)
+        for path in model_paths
+    }
+
+    quantized_banks: dict[str, bytes] = {}
+    bank_records: list[dict[str, object]] = []
+    for task in sorted(banks):
+        bank_metadata = banks[task]
+        task_models = list(bank_metadata["models"])
+        first_contract = contracts[task_models[0]]
+        for model_name in task_models[1:]:
+            contract = contracts[model_name]
+            if (
+                contract["elements"] != first_contract["elements"]
+                or contract["zero_point"] != first_contract["zero_point"]
+                or not np.isclose(
+                    contract["scale"], first_contract["scale"], rtol=0.0, atol=1e-12
+                )
+            ):
+                raise ValueError(
+                    f"{task} models do not share one input quantization contract: "
+                    f"{task_models[0]}={first_contract}, {model_name}={contract}"
+                )
+
+        bank_path = INPUT_DIR / bank_metadata["file"]
+        if sha256_file(bank_path) != bank_metadata["bank_file_sha256"]:
+            raise ValueError(f"frozen input-bank hash mismatch: {bank_path}")
+        with np.load(bank_path, allow_pickle=False) as archive:
+            inputs = np.asarray(archive["inputs"], dtype=np.float32)
+        if inputs.shape[0] != int(bank_metadata["input_count"]):
+            raise ValueError(f"{task}: input count does not match its manifest")
+        elements_per_sample = int(np.prod(inputs.shape[1:]))
+        if elements_per_sample != first_contract["elements"]:
+            raise ValueError(
+                f"{task}: bank has {elements_per_sample} elements per sample but "
+                f"models require {first_contract['elements']}"
+            )
+
+        quantized = np.ascontiguousarray(
+            quantize_inputs(
+                inputs,
+                float(first_contract["scale"]),
+                int(first_contract["zero_point"]),
+            )
+        )
+        payload = quantized.tobytes(order="C")
+        quantized_banks[task] = payload
+        sample_shape = [int(value) for value in inputs.shape[1:]]
+        if len(sample_shape) > 4:
+            raise ValueError(f"{task}: at most four sample dimensions are supported")
+        bank_records.append(
+            {
+                "task": task,
+                "path": bank_path,
+                "payload": payload,
+                "sample_count": int(inputs.shape[0]),
+                "elements_per_sample": elements_per_sample,
+                "sample_shape": sample_shape,
+                "scale": float(first_contract["scale"]),
+                "zero_point": int(first_contract["zero_point"]),
+                "sha256": hashlib.sha256(payload).hexdigest(),
+                "source_sequence_sha256": bank_metadata["input_sequence_sha256"],
+            }
+        )
+
+    model_payloads: list[bytes] = []
+    model_records: list[dict[str, object]] = []
+    offset = DATA_OFFSET
+    for path in model_paths:
+        offset = align(offset)
+        payload = path.read_bytes()
+        model_name = path.name.removesuffix("_int8.tflite")
+        record = {
+            "model": model_name,
+            "task": model_to_task[model_name],
+            "source_path": str(path.relative_to(HARDWARE_DIR)),
+            "offset": offset,
+            "size": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+        }
+        model_records.append(record)
+        model_payloads.append(payload)
+        offset += len(payload)
+    model_entries = [
+        MODEL_ENTRY.pack(
+            fixed_string(str(record["model"]), 48),
+            int(record["offset"]),
+            int(record["size"]),
+            bytes.fromhex(str(record["sha256"])),
+        )
+        for record in model_records
+    ]
+    model_image = build_bundle(
+        MODEL_MAGIC,
+        MODEL_ENTRY,
+        model_entries,
+        model_payloads,
+        MODEL_PARTITION_CAPACITY,
+    )
+
+    input_payloads: list[bytes] = []
+    input_entries: list[bytes] = []
+    offset = DATA_OFFSET
+    for record in bank_records:
+        offset = align(offset)
+        record["offset"] = offset
+        shape = list(record["sample_shape"])
+        padded_shape = shape + [0] * (4 - len(shape))
+        input_entries.append(
+            INPUT_ENTRY.pack(
+                fixed_string(str(record["task"]), 32),
+                offset,
+                len(record["payload"]),
+                int(record["sample_count"]),
+                int(record["elements_per_sample"]),
+                len(shape),
+                *padded_shape,
+                float(record["scale"]),
+                int(record["zero_point"]),
+                bytes.fromhex(str(record["sha256"])),
+                bytes.fromhex(str(record["source_sequence_sha256"])),
+            )
+        )
+        payload = bytes(record["payload"])
+        input_payloads.append(payload)
+        offset += len(payload)
+    input_image = build_bundle(
+        INPUT_MAGIC,
+        INPUT_ENTRY,
+        input_entries,
+        input_payloads,
+        INPUT_PARTITION_CAPACITY,
+    )
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    model_image_path = OUTPUT_DIR / "models.bin"
+    input_image_path = OUTPUT_DIR / "inputs.bin"
+    model_image_path.write_bytes(model_image)
+    input_image_path.write_bytes(input_image)
+
+    smoke_bank = next(record for record in bank_records if record["task"] == SMOKE_TASK)
+    sample_size = int(smoke_bank["elements_per_sample"])
+    sample_start = SMOKE_SAMPLE_INDEX * sample_size
+    smoke_reference = generate_reference_header(
+        MODEL_DIR / f"{SMOKE_MODEL}_int8.tflite",
+        quantized_banks[SMOKE_TASK][sample_start : sample_start + sample_size],
+        float(smoke_bank["scale"]),
+        int(smoke_bank["zero_point"]),
+        str(smoke_bank["sha256"]),
+    )
+    deployment_references = generate_model_catalog_header(
+        model_records, bank_records, quantized_banks
+    )
+
+    serializable_banks = []
+    for record in bank_records:
+        serializable_banks.append(
+            {
+                key: value
+                for key, value in record.items()
+                if key not in {"payload", "path"}
+            }
+            | {
+                "source_path": str(Path(record["path"]).relative_to(HARDWARE_DIR)),
+                "size": len(record["payload"]),
+            }
+        )
+    output_manifest = {
+        "schema_version": BUNDLE_VERSION,
+        "model_count": len(model_records),
+        "input_bank_count": len(bank_records),
+        "models_partition_capacity": MODEL_PARTITION_CAPACITY,
+        "models_bundle_size": len(model_image),
+        "models_bundle_sha256": hashlib.sha256(model_image).hexdigest(),
+        "inputs_partition_capacity": INPUT_PARTITION_CAPACITY,
+        "inputs_bundle_size": len(input_image),
+        "inputs_bundle_sha256": hashlib.sha256(input_image).hexdigest(),
+        "models": model_records,
+        "input_banks": serializable_banks,
+        "smoke_reference": smoke_reference,
+        "deployment_references": deployment_references,
+    }
+    manifest_path = OUTPUT_DIR / "flash_bundle_manifest.json"
+    manifest_path.write_text(
+        json.dumps(output_manifest, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+    print(f"models={len(model_records)}")
+    print(f"models_bundle_bytes={len(model_image)}")
+    print(f"models_partition_free_bytes={MODEL_PARTITION_CAPACITY - len(model_image)}")
+    print(f"input_banks={len(bank_records)}")
+    print(f"inputs_bundle_bytes={len(input_image)}")
+    print(f"inputs_partition_free_bytes={INPUT_PARTITION_CAPACITY - len(input_image)}")
+    print(f"smoke_host_output={smoke_reference['host_output_int8']}")
+    print(f"manifest={manifest_path}")
+
+
+if __name__ == "__main__":
+    main()

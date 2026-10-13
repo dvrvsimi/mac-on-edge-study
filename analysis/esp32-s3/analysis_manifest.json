@@ -1,0 +1,68 @@
+{
+  "analysis_seed": 20260827,
+  "artifact_set": "ESP32-S3 formal-result and cross-platform analysis",
+  "esp_nn_component_version": "1.4.1",
+  "family_cluster_bootstrap_replicates": 10000,
+  "generated_on": "2026-10-13",
+  "interpretation_limits": [
+    "Technical repetitions are not independent model observations.",
+    "INA226 measurements are nominal and not traceably calibrated.",
+    "Static byte estimates are not physical memory-traffic measurements.",
+    "Near-MAC standard/depthwise pairs also differ in channel width.",
+    "GPIO4 phase signalling adds a small consistent active-only load that was not independently metered.",
+    "One of 5,040 classification conformance comparisons changed predicted class on ESP32.",
+    "The unmerged attempt is retained outside the amended accepted schedule; its Pi-side failure cause is not established by the Mac record."
+  ],
+  "outputs": {
+    "analysis/esp32-s3/figures/cross_platform_energy_comparison.png": "599dffdb6ad273b962c65f1577252c90af630f3c199e0fcd6daf61bc612fe560",
+    "analysis/esp32-s3/figures/esp32_energy_vs_latency.png": "b5ce9f6f974b3eb22cb1bb63d52e1c5560b3f9ed7b952ed317452270ab3e3249",
+    "analysis/esp32-s3/figures/esp32_energy_vs_macs.png": "7912f29d94bcf6b222bc5f45090d77e41f1a6b7ea52dae52ae111b6aa5aeaca9",
+    "analysis/esp32-s3/figures/esp32_energy_vs_static_bytes.png": "738584aaea38d76ffce0ea9f8c8a622575cbe409ff4b2a849cf5cdc5df2cac14",
+    "analysis/esp32-s3/figures/esp32_repeatability.png": "927b66c633199b3cade74c44f7a723e3adad303e6c0df141395374d499dfadcd",
+    "analysis/esp32-s3/figures/primary_near_mac_comparison.png": "e0303fc92be530c3428e6b953b7d70d0e3431c20a9d856cc935f81ca26926541",
+    "analysis/esp32-s3/tables/all_planned_near_mac_pairs.csv": "834ce23b63038b6f9156c74931f158eec2a12121ea84fc178df805e9860eb6e7",
+    "analysis/esp32-s3/tables/cross_platform_correlations.csv": "8b8952199d80e7e55edf872a464e3c3cb15d6e3d2bb6b2e0b32b7542bad10605",
+    "analysis/esp32-s3/tables/cross_platform_model_comparison.csv": "34726bcd4398a167097ab2c44ad044499578ff1cb80be12531130313ecd74955",
+    "analysis/esp32-s3/tables/esp32_condition_summary.csv": "1ae8335dc6def734dc2d7ecd6bb44e59d69e20c414f94bc97575925f1714cdb6",
+    "analysis/esp32-s3/tables/esp32_measurement_quality_summary.csv": "5207e0c062a3445edff7bc37ef917b839b89781833ae6c4f66efb6241fa486c2",
+    "analysis/esp32-s3/tables/esp32_trial_summary.csv": "443aa7c380a5009937a86c401952d4d29e7ca501dfaa2bc156f9b9765ad0f90e",
+    "analysis/esp32-s3/tables/family_bootstrap_draws.npz": "ab521e099ee1d15f4117273b3b370f57b7a5213cf5423d66ef8b065bdc5742de",
+    "analysis/esp32-s3/tables/platform_family_sensitivity.csv": "e10fc02b9dc6ae1428c751417aa85594dba29f69b462c49e070580293f969fa5",
+    "analysis/esp32-s3/tables/platform_log_residual_sensitivity.csv": "958e47672bc509c5333617e2df5af303a3bb148f07d9a315e00b1e0808377932",
+    "analysis/esp32-s3/tables/platform_predictor_correlations.csv": "d5d0764e441baac5dc32e551bbc25b3ebd31e2cec6bdb37edb64c61edbac8a11",
+    "analysis/esp32-s3/tables/platform_regressions.csv": "c0e6a897d62433e26d8372c30632a79160b890d48aff34df90f92d492d67a5a3",
+    "analysis/esp32-s3/tables/power_channel_sensitivity_by_condition.csv": "3d6e79a80a52bffe0f53299198460a19ef691039f5eda2ea4f77522755b1c758",
+    "analysis/esp32-s3/tables/power_channel_sensitivity_by_trial.csv": "1112112c740389d9e73bc277c3a98cc2226329a51dc8e99e8f0eb0134970c966",
+    "analysis/esp32-s3/tables/primary_near_mac_cross_platform.csv": "c0a4e5b00fd2c0f391fd51ce5cdcd4eda90d145461e5265a26bf3c1f04fc20dd",
+    "analysis/esp32-s3/tables/static_proxy_multiplier_sensitivity.csv": "c31f5a2e8ea946ad52fd54a70c81514e7cc12e01bcb1330fd113bdf64116ffce"
+  },
+  "software": {
+    "matplotlib": "3.11.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.4",
+    "python": "3.11.15",
+    "scipy": "1.17.1"
+  },
+  "sources": {
+    "../mac-on-edge-evidence/esp32-s3/esp-nn-1.4.1/raw/split_trials/mac/measurements/formal_espnn141_esp32s3_r02_o011_highres_lowchan_20_int8/serial_trial_summary.json": "76c95e888c75bc431b22e9b840066a9e55e553cac5321b657b4d132220fef418",
+    "analysis/esp32-s3/analyze_esp32_results.py": "6f544cf441098acf93d581e9e7261a08b4940b1fefbe34b9fe01b86152ed91bb",
+    "analysis/raspberry-pi/tables/rpi4_condition_summary.csv": "f4eaa58c4f00f6a196e4b828506c69efd862705f072b27a99e78e1f8abc7470d",
+    "esp32_accepted_trial_summary_set": {
+      "aggregate_sha256": "ca65feae2c8c332739f088d4aef06ea98a16cfd525c0844752dd36ad5ae3bc23",
+      "count": 129
+    },
+    "esp32_power_capture_summary_set": {
+      "aggregate_sha256": "47a4459ce15b3b180d6d01e13604f4c9ec2042dd2398fc294ff836ceb7e56f78",
+      "count": 129
+    },
+    "esp32_raw_power_set": {
+      "aggregate_sha256": "b4a27043fb49b1e4486a8e22ab0becf80b3076083c54da9ba6b0ad68c3ae71fb",
+      "count": 129
+    },
+    "platforms/esp32-s3/measurement_controls.toml": "e99e122a191b494420303a56c3fe51b3ac779e2f9778db60ee2988bf1fc12f82",
+    "platforms/esp32-s3/schedules/formal_espnn141_amended_a01.csv": "1f420fff613d7dbd6e947c35c40dcc7ceae71ecb2b88cb365fb02d1d566a53f7",
+    "results/esp32-s3/conformance/20261012T142448Z_esp32_43_model_conformance_summary.json": "e3ef56fa66bc77bf49b630957084041b888c246e51b9895eae617e58786273df",
+    "results/raspberry-pi/measurement_trials_formal.csv": "d27d66065228e7ce36461f1ba9e8ce4fcf31558237fccc59edb4665049a3d136",
+    "runs/canonical/artifacts/tables/complexity_table.csv": "18413cec16a34e260c75b23e78950e721eeb73ac254840f4aab6d7cc617c1fb8"
+  }
+}

@@ -1,0 +1,4 @@
+Analyzer unavailable or failed: TypeError: ModelAnalyzer(): incompatible function arguments. The following argument types are supported:
+    1. (arg0: str, arg1: bool, arg2: bool) -> str
+
+Invoked with: PosixPath('/Users/dvrvsimi/projects/research/hardware/runs/canonical/artifacts/tflite/bottleneck_residual_20_int8.tflite'), True, False

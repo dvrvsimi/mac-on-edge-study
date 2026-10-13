@@ -1,0 +1,2570 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-04",
+  "tensorflow_version": "2.21.0",
+  "host_platform": "macOS-26.4.1-arm64-arm-64bit",
+  "purpose": "Desktop bank/artifact compatibility validation; not Raspberry Pi latency or energy evidence.",
+  "model_pairs_tested": 43,
+  "artifacts_tested": 86,
+  "examples_per_artifact": 120,
+  "total_successful_invocations": 10320,
+  "failed_invocations": 0,
+  "all_status_pass": true,
+  "maximum_int8_input_saturation_fraction": 0.0,
+  "records": [
+    {
+      "model": "resnet8",
+      "task": "cifar10",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/resnet8_fp32.tflite",
+      "fp32_sha256": "496b0645aaa8d45e8e7b40767fadf96089a192b436c7323c12202a12154f63fa",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/resnet8_int8.tflite",
+      "int8_sha256": "43e9b0fcb48cdf78deb9ef654285441fbf489757375fa31b58c3ec3870ae2abc",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.003358819056302309,
+      "maximum_absolute_output_delta": 0.10275399684906006,
+      "root_mean_square_output_delta": 0.010616441257297993,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 118,
+      "fp32_int8_argmax_agreement_fraction": 0.9833333333333333
+    },
+    {
+      "model": "mobilenetv2_tiny_vww",
+      "task": "vww",
+      "bank": "vww",
+      "input_sequence_id": "vww_test_class_and_difficulty_balanced_n120_seed202608043_v1",
+      "input_sequence_sha256": "a067a3b9a4b0a6b7ed2b98f3a759937d94b555baad03598b87a019b3ea9b82f8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/mobilenetv2_tiny_vww_fp32.tflite",
+      "fp32_sha256": "14b4194af17c86a47aab95d0348fceb1e65b2faadfa066babb22ea98b4d8d6f8",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          96,
+          96,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          2
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 3317760,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/mobilenetv2_tiny_vww_int8.tflite",
+      "int8_sha256": "4890667438f8e2c62dba1020310147a57b249e23b7c6380739bb1f187cf36f39",
+      "int8_io": {
+        "input_shape": [
+          1,
+          96,
+          96,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.003921568859368563,
+        "input_zero_point": -128,
+        "output_shape": [
+          1,
+          2
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 3317760,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.046875495463609695,
+      "maximum_absolute_output_delta": 0.36749160289764404,
+      "root_mean_square_output_delta": 0.07410940527915955,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 112,
+      "fp32_int8_argmax_agreement_fraction": 0.9333333333333333
+    },
+    {
+      "model": "fc_autoencoder_toyadmos",
+      "task": "toyadmos",
+      "bank": "toyadmos",
+      "input_sequence_id": "toyadmos_test_clip_label_machine_balanced_n120_seed202608044_v1",
+      "input_sequence_sha256": "75f35f24960005ad241f4f0d3962325cbe7c772fa8255e945ec94f188a7a9b47",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/fc_autoencoder_toyadmos_fp32.tflite",
+      "fp32_sha256": "bed2161079527b5302b1da33645d421d7c9909b55dc0b79964d7e37893eefefe",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          640
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          640
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 76800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/fc_autoencoder_toyadmos_int8.tflite",
+      "int8_sha256": "de04569eb11320d36bde9c198c37ddd5cf448a630a108c3b37b9d9c8b639aee7",
+      "int8_io": {
+        "input_shape": [
+          1,
+          640
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.05054551735520363,
+        "input_zero_point": -23,
+        "output_shape": [
+          1,
+          640
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.04252579063177109,
+        "output_zero_point": -21,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 76800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.04392644390463829,
+      "maximum_absolute_output_delta": 0.5999534726142883,
+      "root_mean_square_output_delta": 0.06403844058513641,
+      "status": "pass"
+    },
+    {
+      "model": "std_conv_16",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/std_conv_16_fp32.tflite",
+      "fp32_sha256": "3d1c9dd4dd515b4b8ea05da3fc17ebb1b2270df6df42431e0b073abd7085af14",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/std_conv_16_int8.tflite",
+      "int8_sha256": "64ca17c9c72f563041e1d3f1026412df636857a783cf2774cb10dba9fc0b5d54",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.003607856808230281,
+      "maximum_absolute_output_delta": 0.0744284987449646,
+      "root_mean_square_output_delta": 0.008274879306554794,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 117,
+      "fp32_int8_argmax_agreement_fraction": 0.975
+    },
+    {
+      "model": "std_conv_20",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/std_conv_20_fp32.tflite",
+      "fp32_sha256": "02044cf5e253608944be037c62e8c620eb4094f6b6f4d53c1b4ac60de8fd356c",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/std_conv_20_int8.tflite",
+      "int8_sha256": "b1d1af563b23e09532af93357c01cb13e3df01ba5670cc7ae2f867b8585fae57",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.0034346168395131826,
+      "maximum_absolute_output_delta": 0.09717100858688354,
+      "root_mean_square_output_delta": 0.008511003106832504,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 116,
+      "fp32_int8_argmax_agreement_fraction": 0.9666666666666667
+    },
+    {
+      "model": "std_conv_24",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/std_conv_24_fp32.tflite",
+      "fp32_sha256": "dda6650ab296d44c4a43669b1aebe94cbed96b63036627982ee21531e615632f",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/std_conv_24_int8.tflite",
+      "int8_sha256": "89819446d68c352aeeb57543f8b7414cc49a2d741cb283adb4f8ab21b6f1e231",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.004590461030602455,
+      "maximum_absolute_output_delta": 0.07903796434402466,
+      "root_mean_square_output_delta": 0.01061770599335432,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 117,
+      "fp32_int8_argmax_agreement_fraction": 0.975
+    },
+    {
+      "model": "std_conv_28",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/std_conv_28_fp32.tflite",
+      "fp32_sha256": "a3e8491b4ca114f00060be32031935460cf089c52ba631d9b0982d799f7c2292",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/std_conv_28_int8.tflite",
+      "int8_sha256": "2bbf638550969192951d86da4907f2ae62abc9356b2d7ca2bf62952015557af2",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.0027586929500102997,
+      "maximum_absolute_output_delta": 0.06030920147895813,
+      "root_mean_square_output_delta": 0.00668124807998538,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 119,
+      "fp32_int8_argmax_agreement_fraction": 0.9916666666666667
+    },
+    {
+      "model": "std_conv_32",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/std_conv_32_fp32.tflite",
+      "fp32_sha256": "42493c11102bd28e46c87de90df8ab5f139b25b9f7452c37fd688e2a37656197",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/std_conv_32_int8.tflite",
+      "int8_sha256": "139eb56edf6da65fe1a97b56e2fba5375af7d0789c7ae62c0fc1443bb9ab964e",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.0028519651386886835,
+      "maximum_absolute_output_delta": 0.07069969177246094,
+      "root_mean_square_output_delta": 0.00732466671615839,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 119,
+      "fp32_int8_argmax_agreement_fraction": 0.9916666666666667
+    },
+    {
+      "model": "std_conv_36",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/std_conv_36_fp32.tflite",
+      "fp32_sha256": "171099e19b81e2a88704fadad9010c77a9c6f83b90ead6e9202a4e006c8e29f3",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/std_conv_36_int8.tflite",
+      "int8_sha256": "c7330d96c0a7f63fa81dcb5023cd1293ec4dad68e44b8c38651a33508d9f1274",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.003493083408102393,
+      "maximum_absolute_output_delta": 0.06619009375572205,
+      "root_mean_square_output_delta": 0.008387700654566288,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 118,
+      "fp32_int8_argmax_agreement_fraction": 0.9833333333333333
+    },
+    {
+      "model": "std_conv_40",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/std_conv_40_fp32.tflite",
+      "fp32_sha256": "6f1225ce4deaac26dd5edc2a29613b5739a41341ce7412026a9f4bc5799f61cc",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/std_conv_40_int8.tflite",
+      "int8_sha256": "5bf83049b919d90830f61859e59482948d8cbbc17e785664e799a4310ee6e299",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.002593305194750428,
+      "maximum_absolute_output_delta": 0.060172587633132935,
+      "root_mean_square_output_delta": 0.006796609610319138,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 118,
+      "fp32_int8_argmax_agreement_fraction": 0.9833333333333333
+    },
+    {
+      "model": "dw_conv_40",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/dw_conv_40_fp32.tflite",
+      "fp32_sha256": "c69e0d6e4d9b3208900a22094fb951e7ebbc95206ab2f12652316cc20687be2f",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/dw_conv_40_int8.tflite",
+      "int8_sha256": "d5852767224eee069969803a6c9227c448bae4658e26980276d2a7384159abb6",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.004893543664366007,
+      "maximum_absolute_output_delta": 0.07923239469528198,
+      "root_mean_square_output_delta": 0.01097288727760315,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 117,
+      "fp32_int8_argmax_agreement_fraction": 0.975
+    },
+    {
+      "model": "dw_conv_48",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/dw_conv_48_fp32.tflite",
+      "fp32_sha256": "43625a8e859aa724ccab6e52a7d3f74e6b406774613d0e9231e5296795350269",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/dw_conv_48_int8.tflite",
+      "int8_sha256": "985959ca9dda72efc613839cfa050d05570aeab3762350935331d6f71306671b",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.005025428254157305,
+      "maximum_absolute_output_delta": 0.09537893533706665,
+      "root_mean_square_output_delta": 0.011935565620660782,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 115,
+      "fp32_int8_argmax_agreement_fraction": 0.9583333333333334
+    },
+    {
+      "model": "dw_conv_56",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/dw_conv_56_fp32.tflite",
+      "fp32_sha256": "666ab129f97a78b8576eb318d773e9aaaa79508ce023596b1f90832e8b2f2e2a",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/dw_conv_56_int8.tflite",
+      "int8_sha256": "b00bf919e7187c0923f6a8eb6679ed7ad05526f9e123c7f4bb612582b6424a7c",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.004991352092474699,
+      "maximum_absolute_output_delta": 0.11996370553970337,
+      "root_mean_square_output_delta": 0.01284570898860693,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 116,
+      "fp32_int8_argmax_agreement_fraction": 0.9666666666666667
+    },
+    {
+      "model": "dw_conv_64",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/dw_conv_64_fp32.tflite",
+      "fp32_sha256": "302f38abe1d357e1fc452fe38f345cebe4d7f57ff3e7a2620d6a516d2010fb4d",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/dw_conv_64_int8.tflite",
+      "int8_sha256": "820ac013c34ad9621e9a272397a9c421b15852bca1b8d954a2f06152bfbbdb7f",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.00441852817311883,
+      "maximum_absolute_output_delta": 0.09548655152320862,
+      "root_mean_square_output_delta": 0.012122465297579765,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 117,
+      "fp32_int8_argmax_agreement_fraction": 0.975
+    },
+    {
+      "model": "dw_conv_72",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/dw_conv_72_fp32.tflite",
+      "fp32_sha256": "3b1d13b180bfc0b5d7ba8a1f6267882b0a7e59a3d917872a0597c6f8f14897ba",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/dw_conv_72_int8.tflite",
+      "int8_sha256": "ad557c620c6a0513d371aaef28253bf64cb17fb96853dd0355c32d56fdc07c14",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.004377260804176331,
+      "maximum_absolute_output_delta": 0.09707328677177429,
+      "root_mean_square_output_delta": 0.01143418438732624,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 117,
+      "fp32_int8_argmax_agreement_fraction": 0.975
+    },
+    {
+      "model": "dw_conv_80",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/dw_conv_80_fp32.tflite",
+      "fp32_sha256": "6d4d843b34c368546ff6c3cc7d45827d669ff63844765443a26722a2d1bbb6b8",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/dw_conv_80_int8.tflite",
+      "int8_sha256": "e65915e199abfe0e21a85ae515ce93048e0a00b773ef23c0a407e7fa49e0c7ef",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.004022941458970308,
+      "maximum_absolute_output_delta": 0.0927683413028717,
+      "root_mean_square_output_delta": 0.010608802549540997,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 119,
+      "fp32_int8_argmax_agreement_fraction": 0.9916666666666667
+    },
+    {
+      "model": "dw_conv_96",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/dw_conv_96_fp32.tflite",
+      "fp32_sha256": "aac35c9d2819bb664dd4d1666c5a70ed812516f0d67b005539963d93eb068f52",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/dw_conv_96_int8.tflite",
+      "int8_sha256": "181e921fbd3cc8c3f007daae57092893b2b996f91f888af943c4aea36c822fd5",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.0044614109210669994,
+      "maximum_absolute_output_delta": 0.09878402948379517,
+      "root_mean_square_output_delta": 0.012956337071955204,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 117,
+      "fp32_int8_argmax_agreement_fraction": 0.975
+    },
+    {
+      "model": "highres_lowchan_8",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/highres_lowchan_8_fp32.tflite",
+      "fp32_sha256": "66cf18435772c3c4aee1123268a0fb1eb518890545a37de846a177f032811de0",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/highres_lowchan_8_int8.tflite",
+      "int8_sha256": "2354cf1ec0b552bda9c7dc7453345f64098816e608629b491b046d4f61a0fe97",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.003980916924774647,
+      "maximum_absolute_output_delta": 0.0413859486579895,
+      "root_mean_square_output_delta": 0.007142788730561733,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 118,
+      "fp32_int8_argmax_agreement_fraction": 0.9833333333333333
+    },
+    {
+      "model": "highres_lowchan_12",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/highres_lowchan_12_fp32.tflite",
+      "fp32_sha256": "434a68603a847b73b395744fb1372455594ae9dea24ace84ed95b663ffc4b3f3",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/highres_lowchan_12_int8.tflite",
+      "int8_sha256": "0b0e41f530976a6ee2c07bda48694b951d2ba0b9cc961ae7e8f564c0b950a052",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.005088185891509056,
+      "maximum_absolute_output_delta": 0.08125138282775879,
+      "root_mean_square_output_delta": 0.009859874844551086,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 118,
+      "fp32_int8_argmax_agreement_fraction": 0.9833333333333333
+    },
+    {
+      "model": "highres_lowchan_16",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/highres_lowchan_16_fp32.tflite",
+      "fp32_sha256": "e7f1dc2c280bfe4c9e5dccf0b423a41a8662742438557dda79cc054edf04b565",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/highres_lowchan_16_int8.tflite",
+      "int8_sha256": "5d54473867dd799c5eb73477e381bef51d371495a6fd7de4467a88933ea22793",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.005641787778586149,
+      "maximum_absolute_output_delta": 0.08275926113128662,
+      "root_mean_square_output_delta": 0.011345304548740387,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 115,
+      "fp32_int8_argmax_agreement_fraction": 0.9583333333333334
+    },
+    {
+      "model": "highres_lowchan_20",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/highres_lowchan_20_fp32.tflite",
+      "fp32_sha256": "1a2efcf280d0c7aa1d3542af449447e59dac9df8256b091337493140a42bfb5e",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/highres_lowchan_20_int8.tflite",
+      "int8_sha256": "699c500fcf3f93ffddf9053fac57211cff642977b048b36bdd30065da6bdc9af",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.004471244290471077,
+      "maximum_absolute_output_delta": 0.06250038743019104,
+      "root_mean_square_output_delta": 0.009021900594234467,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 116,
+      "fp32_int8_argmax_agreement_fraction": 0.9666666666666667
+    },
+    {
+      "model": "lowres_highchan_24",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/lowres_highchan_24_fp32.tflite",
+      "fp32_sha256": "382381a90780e24b85c51aed86bd8feb75d9d27ab34bc12f5757b11b5bbc2b14",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/lowres_highchan_24_int8.tflite",
+      "int8_sha256": "9f701d1649797a5e80ee09d0585e99eab6688254e0ac557e22fdb3c24deda6fb",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.00496952747926116,
+      "maximum_absolute_output_delta": 0.07230120897293091,
+      "root_mean_square_output_delta": 0.010839561000466347,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 114,
+      "fp32_int8_argmax_agreement_fraction": 0.95
+    },
+    {
+      "model": "lowres_highchan_32",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/lowres_highchan_32_fp32.tflite",
+      "fp32_sha256": "5f973fdea08a5b8585f11a2e1a63fedf2417fadd348c1b3b0a74dcf30a9e9276",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/lowres_highchan_32_int8.tflite",
+      "int8_sha256": "c4580d2e986aae6b05c28ce599575c5541185fe2d9c27274dff78d60a94969c7",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.004199209623038769,
+      "maximum_absolute_output_delta": 0.06686103343963623,
+      "root_mean_square_output_delta": 0.009661299176514149,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 118,
+      "fp32_int8_argmax_agreement_fraction": 0.9833333333333333
+    },
+    {
+      "model": "lowres_highchan_48",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/lowres_highchan_48_fp32.tflite",
+      "fp32_sha256": "f361591ff7336ba58f48d75d582aedb2c4d7774829d2cb98b39d5eacb93d1f1b",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/lowres_highchan_48_int8.tflite",
+      "int8_sha256": "be2806b60276cea57014ee9355146be9153a8734b6ca30c96ed243c5a5cabddc",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.003695228137075901,
+      "maximum_absolute_output_delta": 0.08012890815734863,
+      "root_mean_square_output_delta": 0.008742873556911945,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 118,
+      "fp32_int8_argmax_agreement_fraction": 0.9833333333333333
+    },
+    {
+      "model": "lowres_highchan_64",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/lowres_highchan_64_fp32.tflite",
+      "fp32_sha256": "a5af879aa2efd50347d657a05965b6f3d1f087e3707e7c311c638b8409c2d4ed",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/lowres_highchan_64_int8.tflite",
+      "int8_sha256": "770d46ef5bcc672034b18e11a4cffb1b024fe8967a533579d88a176b3f174ea7",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.003125763265416026,
+      "maximum_absolute_output_delta": 0.07258325815200806,
+      "root_mean_square_output_delta": 0.007822656072676182,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 116,
+      "fp32_int8_argmax_agreement_fraction": 0.9666666666666667
+    },
+    {
+      "model": "mlp_64",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/mlp_64_fp32.tflite",
+      "fp32_sha256": "56b760a67dd2c1405d80f4f1070c2c4d5db40769370500ca6ae84c0c2da6a36d",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          3072
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/mlp_64_int8.tflite",
+      "int8_sha256": "59f94919166ec6f02d0368df591ef4ba0cf4332507c8e46aec7a5d75b22cc869",
+      "int8_io": {
+        "input_shape": [
+          1,
+          3072
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.0034696387592703104,
+      "maximum_absolute_output_delta": 0.05520954728126526,
+      "root_mean_square_output_delta": 0.007185879163444042,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 112,
+      "fp32_int8_argmax_agreement_fraction": 0.9333333333333333
+    },
+    {
+      "model": "mlp_128",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/mlp_128_fp32.tflite",
+      "fp32_sha256": "10514532b41c30657b924243be341df39785f9c7420adc4b00b93701dc6279db",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          3072
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/mlp_128_int8.tflite",
+      "int8_sha256": "966ac23b3201786135bfcf487522e97e9b68415426aa4f3fdc8c39b3a2337511",
+      "int8_io": {
+        "input_shape": [
+          1,
+          3072
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.0038214942906051874,
+      "maximum_absolute_output_delta": 0.062378764152526855,
+      "root_mean_square_output_delta": 0.009439925663173199,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 114,
+      "fp32_int8_argmax_agreement_fraction": 0.95
+    },
+    {
+      "model": "mlp_256",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/mlp_256_fp32.tflite",
+      "fp32_sha256": "fe34a005d433030a5fcd1a08c94039ee79afa0343153e9b4649fef412d9b83fb",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          3072
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/mlp_256_int8.tflite",
+      "int8_sha256": "439e59c67af6da0a3900febe2bac29ca9b9d591b16c5d71ffd7d68639935e05a",
+      "int8_io": {
+        "input_shape": [
+          1,
+          3072
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.0034667125437408686,
+      "maximum_absolute_output_delta": 0.07039135694503784,
+      "root_mean_square_output_delta": 0.008011686615645885,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 119,
+      "fp32_int8_argmax_agreement_fraction": 0.9916666666666667
+    },
+    {
+      "model": "mlp_512",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/mlp_512_fp32.tflite",
+      "fp32_sha256": "3cc92800392f572b23e3470482595cf0f5b24ab559518ef953f331ea50f53357",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          3072
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/mlp_512_int8.tflite",
+      "int8_sha256": "d5c99e8f8f4f2da5b74f57d7ac1777c706030db826bfb7fb8ba4ea0be2a1d6dd",
+      "int8_io": {
+        "input_shape": [
+          1,
+          3072
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.003708732547238469,
+      "maximum_absolute_output_delta": 0.0918109118938446,
+      "root_mean_square_output_delta": 0.011712521314620972,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 116,
+      "fp32_int8_argmax_agreement_fraction": 0.9666666666666667
+    },
+    {
+      "model": "bottleneck_residual_8",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/bottleneck_residual_8_fp32.tflite",
+      "fp32_sha256": "664d04531b07a9055e221b58431126209872c89628830ef8c8d53c7957f894bf",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/bottleneck_residual_8_int8.tflite",
+      "int8_sha256": "3226645f7dba54bf2ac3fca3a5778f08846d0e92e26dd2cf470612f551fc598f",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.007076916750520468,
+      "maximum_absolute_output_delta": 0.08578318357467651,
+      "root_mean_square_output_delta": 0.014311559498310089,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 116,
+      "fp32_int8_argmax_agreement_fraction": 0.9666666666666667
+    },
+    {
+      "model": "bottleneck_residual_12",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/bottleneck_residual_12_fp32.tflite",
+      "fp32_sha256": "947bae0c11dfd0d5d1ed478897628737e845d585ad759d4c4115f3ad52893dd6",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/bottleneck_residual_12_int8.tflite",
+      "int8_sha256": "ac2fdcd04983d425c27a76cc5cab45cbbbccbb817cc250b12cb5674bd3fd1d1e",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.00580128887668252,
+      "maximum_absolute_output_delta": 0.09092560410499573,
+      "root_mean_square_output_delta": 0.012959637679159641,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 119,
+      "fp32_int8_argmax_agreement_fraction": 0.9916666666666667
+    },
+    {
+      "model": "bottleneck_residual_16",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/bottleneck_residual_16_fp32.tflite",
+      "fp32_sha256": "382198acd697fd6d4f01def9493c605c6494be2e1abcf4e342cf6b10bc379d0f",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/bottleneck_residual_16_int8.tflite",
+      "int8_sha256": "2e519d9f94e0616a117b36faf83f914dd96ae7d088adadbccb5b9c371185c8d4",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.005457673687487841,
+      "maximum_absolute_output_delta": 0.14898425340652466,
+      "root_mean_square_output_delta": 0.012992366217076778,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 115,
+      "fp32_int8_argmax_agreement_fraction": 0.9583333333333334
+    },
+    {
+      "model": "bottleneck_residual_20",
+      "task": "cifar10_probe",
+      "bank": "cifar10",
+      "input_sequence_id": "cifar10_test_balanced_n120_seed202608041_v1",
+      "input_sequence_sha256": "fefca85e68954a8876e59259193bf31ca5d9848add75a52f5245140c0cfc4673",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/bottleneck_residual_20_fp32.tflite",
+      "fp32_sha256": "ed8d6254129325e236814185bf06dac21a881a81441c9633ae219a65f2a61549",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/bottleneck_residual_20_int8.tflite",
+      "int8_sha256": "abd1398c7b16b6ec6d8a8eb4b10a12d1fbbc7fc7cc67299abe9b37581feee390",
+      "int8_io": {
+        "input_shape": [
+          1,
+          32,
+          32,
+          3
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.016144076362252235,
+        "input_zero_point": -5,
+        "output_shape": [
+          1,
+          10
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 368640,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.0050774915143847466,
+      "maximum_absolute_output_delta": 0.10337179899215698,
+      "root_mean_square_output_delta": 0.01226807851344347,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 115,
+      "fp32_int8_argmax_agreement_fraction": 0.9583333333333334
+    },
+    {
+      "model": "ds_cnn",
+      "task": "kws",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/ds_cnn_fp32.tflite",
+      "fp32_sha256": "7ad7e99e94b47c74051e183697768d4e6a44fd5b0824d2f1f4c1b2836613ad80",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/ds_cnn_int8.tflite",
+      "int8_sha256": "ff7fef0fc5895a5e9616c7cdaba63c5592a91b8da0923867fc75c461e2de67ea",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.007034744136035442,
+      "maximum_absolute_output_delta": 0.3598789572715759,
+      "root_mean_square_output_delta": 0.03173861280083656,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 114,
+      "fp32_int8_argmax_agreement_fraction": 0.95
+    },
+    {
+      "model": "dense_bottleneck_kws",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/dense_bottleneck_kws_fp32.tflite",
+      "fp32_sha256": "2b7c6894ef73a6080ea781e92c6dd5128c46ca98a211a4365c4240e2860e5306",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          490
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/dense_bottleneck_kws_int8.tflite",
+      "int8_sha256": "c108e83f98d9c1a43ee68d59d17cf0d251edcce158b9c06b9da826fc568854bd",
+      "int8_io": {
+        "input_shape": [
+          1,
+          490
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.007081930059939623,
+      "maximum_absolute_output_delta": 0.6311919689178467,
+      "root_mean_square_output_delta": 0.0339074432849884,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 111,
+      "fp32_int8_argmax_agreement_fraction": 0.925
+    },
+    {
+      "model": "kws_std_conv_20",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/kws_std_conv_20_fp32.tflite",
+      "fp32_sha256": "401f12600605915e8202599921675e5bf63f83fb1db97e77f1ebec535726c26a",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/kws_std_conv_20_int8.tflite",
+      "int8_sha256": "d407cc2faee912260ce4775148d2f24932ef91202d5025b5cf2b9a614232554f",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.007399429101496935,
+      "maximum_absolute_output_delta": 0.4436647891998291,
+      "root_mean_square_output_delta": 0.030196726322174072,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 112,
+      "fp32_int8_argmax_agreement_fraction": 0.9333333333333333
+    },
+    {
+      "model": "kws_std_conv_24",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/kws_std_conv_24_fp32.tflite",
+      "fp32_sha256": "d6dbd4062f001e7053a654c869c5997d6ad06a7a23c725c963c3503f36b5131b",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/kws_std_conv_24_int8.tflite",
+      "int8_sha256": "67f58e1f8b5ce46790f3122abdfec21bc2cde5e758503955ef9ec82942edd85c",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.007110018748790026,
+      "maximum_absolute_output_delta": 0.5914490818977356,
+      "root_mean_square_output_delta": 0.03560596704483032,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 112,
+      "fp32_int8_argmax_agreement_fraction": 0.9333333333333333
+    },
+    {
+      "model": "kws_std_conv_28",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/kws_std_conv_28_fp32.tflite",
+      "fp32_sha256": "75c96dbd1cd29a83bc1c31421d3d71689d7636cfbdf049cb9df7279ade6ab76f",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/kws_std_conv_28_int8.tflite",
+      "int8_sha256": "3683088420c555469294c72b9cf1cfbb6c138e07970ee661d90075b74bfec05e",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.005325319245457649,
+      "maximum_absolute_output_delta": 0.25605839490890503,
+      "root_mean_square_output_delta": 0.02032843604683876,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 118,
+      "fp32_int8_argmax_agreement_fraction": 0.9833333333333333
+    },
+    {
+      "model": "kws_std_conv_32",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/kws_std_conv_32_fp32.tflite",
+      "fp32_sha256": "60f509bd5111298fd2f0dfc8ee18bb48d56e23f053e7b9df28975c3135332b1c",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/kws_std_conv_32_int8.tflite",
+      "int8_sha256": "e93168b8392ecd4b604d7839e74b9979d271c84895d7847f8de9f892bfdc4ed8",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.008753065019845963,
+      "maximum_absolute_output_delta": 0.6650261282920837,
+      "root_mean_square_output_delta": 0.04445912688970566,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 111,
+      "fp32_int8_argmax_agreement_fraction": 0.925
+    },
+    {
+      "model": "kws_dw_conv_40",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/kws_dw_conv_40_fp32.tflite",
+      "fp32_sha256": "76fc86ae6f6e394c246155c7bfcb35adb8ca525258fb4d29b33572a3260f0f9c",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/kws_dw_conv_40_int8.tflite",
+      "int8_sha256": "b06d2f31d9e10657833588fdb206263d851706add94cef7dc27f7daadac75576",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.00878485944122076,
+      "maximum_absolute_output_delta": 0.7574842572212219,
+      "root_mean_square_output_delta": 0.035875044763088226,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 116,
+      "fp32_int8_argmax_agreement_fraction": 0.9666666666666667
+    },
+    {
+      "model": "kws_dw_conv_48",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/kws_dw_conv_48_fp32.tflite",
+      "fp32_sha256": "ffcbf7fd936e1d783ce3f09d06d3433ff8075260bd85926d5d890f46b8b888b6",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/kws_dw_conv_48_int8.tflite",
+      "int8_sha256": "5188d341d83f39d86577da43ce071b1484d49120f3596935df321e24f8ed018b",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.007850263267755508,
+      "maximum_absolute_output_delta": 0.44244199991226196,
+      "root_mean_square_output_delta": 0.031712230294942856,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 112,
+      "fp32_int8_argmax_agreement_fraction": 0.9333333333333333
+    },
+    {
+      "model": "kws_dw_conv_56",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/kws_dw_conv_56_fp32.tflite",
+      "fp32_sha256": "5e6b473145d51406bd7bce30f822be4ea6c86719dcd29283f9e6f20e53cdc55d",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/kws_dw_conv_56_int8.tflite",
+      "int8_sha256": "e1a4ca912fff37c3e214be3ffbf5890df09b54d5a266fbb72923d0d5f07d78c8",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.007757051847875118,
+      "maximum_absolute_output_delta": 0.3596400320529938,
+      "root_mean_square_output_delta": 0.030380984768271446,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 114,
+      "fp32_int8_argmax_agreement_fraction": 0.95
+    },
+    {
+      "model": "kws_dw_conv_64",
+      "task": "kws_probe",
+      "bank": "speech_commands",
+      "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+      "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+      "examples_invoked_per_artifact": 120,
+      "fp32_artifact": "tflite/kws_dw_conv_64_fp32.tflite",
+      "fp32_sha256": "c03cae0d394dcf7f21d4d8b53affa724826a5490fba143a74d381c6ab2a26751",
+      "fp32_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "float32",
+        "input_scale": 0.0,
+        "input_zero_point": 0,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "float32",
+        "output_scale": 0.0,
+        "output_zero_point": 0,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "int8_artifact": "tflite/kws_dw_conv_64_int8.tflite",
+      "int8_sha256": "aa6312e10ea7516b9ca8f05308f29be8929ee79a5ab3e20086f194b4f6fa9dfc",
+      "int8_io": {
+        "input_shape": [
+          1,
+          49,
+          10,
+          1
+        ],
+        "input_dtype": "int8",
+        "input_scale": 0.6202957034111023,
+        "input_zero_point": 71,
+        "output_shape": [
+          1,
+          12
+        ],
+        "output_dtype": "int8",
+        "output_scale": 0.00390625,
+        "output_zero_point": -128,
+        "quantized_input_saturation_count": 0,
+        "quantized_input_scalar_count": 58800,
+        "quantized_input_saturation_fraction": 0.0
+      },
+      "mean_absolute_output_delta": 0.009101933799684048,
+      "maximum_absolute_output_delta": 0.42261362075805664,
+      "root_mean_square_output_delta": 0.039311908185482025,
+      "status": "pass",
+      "fp32_int8_argmax_agreement_count": 115,
+      "fp32_int8_argmax_agreement_fraction": 0.9583333333333334
+    }
+  ]
+}

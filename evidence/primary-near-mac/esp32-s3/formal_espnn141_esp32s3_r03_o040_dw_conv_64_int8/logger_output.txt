@@ -1,0 +1,6 @@
+raw_log=/home/dvrvsimi/edge-energy/from-mac/esp32-split-host/results/split_trials/pi/measurements/formal_espnn141_esp32s3_r03_o040_dw_conv_64_int8/raw_power.csv
+rows=16411
+valid_power_reads=16411
+power_read_errors=0
+aux_read_errors=0
+stop_reason=signal

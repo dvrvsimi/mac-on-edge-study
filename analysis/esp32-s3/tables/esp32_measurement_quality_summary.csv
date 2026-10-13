@@ -1,0 +1,20 @@
+metric,value,unit
+scheduled_valid_trials,129,trials
+valid_model_conditions,43,conditions
+technical_repetitions_per_condition,3,repetitions
+retained_unmerged_attempts,1,attempts
+failed_inferences,0,failures
+power_read_errors,0,errors
+auxiliary_read_errors,0,errors
+minimum_bus_voltage,5.196,V
+maximum_power_poll_gap,28.487748,ms
+maximum_absolute_idle_drift,1.111155477574715,%
+maximum_active_alignment_difference,0.12348500000007334,ms
+minimum_temperature_start,33.2,C
+maximum_temperature_start_or_end,36.2,C
+median_condition_energy_cv,0.3134441733962499,%
+maximum_condition_energy_cv,1.7277227024433346,%
+conformance_completed_models,43,models
+conformance_classifier_decision_mismatches,1,samples
+unmerged_serial_attempt_status,complete,status
+unmerged_attempt_note,Serial complete; no accepted power/merged record. Replacement trial ends _a02.,text

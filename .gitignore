@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv*/
+data/raw/
+*.partial
+*.tmp
+platforms/esp32-s3/results/split_trials/
+platforms/esp32-s3/edge_energy_tflm/build/
+platforms/esp32-s3/edge_energy_tflm/managed_components/
+platforms/esp32-s3/edge_energy_tflm/flash_assets/*.bin
+platforms/raspberry-pi/measurements/
+runs/canonical/artifacts/models/*.keras

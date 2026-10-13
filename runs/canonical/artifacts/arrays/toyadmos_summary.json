@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "source": "DCASE 2020 Task 2 / ToyADMOS ToyCar via Zenodo record 3678171",
+  "sample_rate": 16000,
+  "n_mels": 128,
+  "n_fft": 1024,
+  "hop_length": 512,
+  "frames": 5,
+  "split_policy": "seeded source-file-level 90/10 split stratified by ToyCar machine ID before overlapping-window extraction",
+  "normalization": "per-feature z-score fitted on normal model-fitting vectors only",
+  "input_dim": 640,
+  "train_files": 3600,
+  "val_files": 400,
+  "test_files": 2459,
+  "train_vectors": 1224000,
+  "val_vectors": 136000,
+  "test_vectors": 836060,
+  "clip_label_distribution": {
+    "normal": 1400,
+    "anomaly": 1059
+  }
+}

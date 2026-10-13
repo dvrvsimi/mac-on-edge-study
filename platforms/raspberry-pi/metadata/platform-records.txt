@@ -1,0 +1,491 @@
+84a84565a28fec9e20faefcc2a245bbab1b419991bddbcef0d23fdd68c583f21  config/ina226-r002-overlay.dts
+c8bddf6b045f091e3b2b2b6dd89dcf5257e45ae18d9da78954b5eb6ddff071ad  config/ina226-r002.dtbo
+
+detected ina226 addr on pi: 0x40
+manufacturer ID bytes: 0x54 0x49
+ina226 die ID bytes: 0x22 0x66
+interpreted die ID: INA226 device ID 0x226, die revision 6
+
+driver shunt_resistor read-back: 2000 micro-ohms = 2 milliohms = 0.002 ohms
+initial update_interval read-back: 35 milliseconds
+requested update_interval: 2 milliseconds
+actual update_interval read-back after request: 9 milliseconds
+
+INA226 inline-power validation
+recorded_at: 2026-07-30T16:50:10+01:00
+power path: charger +5 V -> INA226 Current+ -> INA226 Current- -> Raspberry Pi USB-C +5 V
+voltage sense: INA226 V+ -> load-side +5 V; INA226 V- -> USB ground
+driver: ina226 bound at I2C bus 1 address 0x40
+driver shunt_resistor during validation: 2000 micro-ohms
+driver update_interval during validation: 35 milliseconds
+
+VS Code-only operational check, 20 samples over approximately 4 seconds:
+bus voltage mean/range: 4.9291 V / 4.8760-4.9530 V
+current mean/range: 0.6997 A / 0.6330-0.8180 A
+power mean/range: 3.4797 W / 3.1250-4.0000 W
+
+Terminal/Codex-only idle check, 20 samples at 0.2-second polling:
+temperature: 44.790 degrees C
+CPU governor: ondemand
+instantaneous scaling_cur_freq: 1800000 kHz
+bus voltage mean/range: 4.9619 V / 4.9240-4.9980 V
+current mean/range: 0.6739 A / 0.5630-0.7760 A
+power mean/range: 3.3359 W / 2.8125-3.8125 W
+
+Interpretation: the inline sensor responds plausibly to changes in host workload.
+These checks validate operation and wiring, not absolute measurement calibration.
+
+Pre-inference controlled baseline
+recorded_at: 2026-07-30T17:53:25+01:00
+CPU governor: performance
+CPU minimum/maximum frequency: 1800000/1800000 kHz
+INA226 requested/actual update_interval: 2/2 milliseconds
+logger CPU affinity: CPU 2
+logger primary energy channel: Linux hwmon power1_input in microwatts
+logger auxiliary audit channels: in1_input bus voltage and curr1_input current
+logger timing source: CLOCK_MONOTONIC
+throttled before/after: 0x0 / 0x0
+cooling configuration used: passive bare board
+
+Three controlled-idle repeats, each approximately 120 seconds:
+repeat 1: 49,896 polls, 0 errors, 3.5185 W time-weighted mean power
+repeat 2: 50,064 polls, 0 errors, 3.4981 W time-weighted mean power
+repeat 3: 50,075 polls, 0 errors, 3.4779 W time-weighted mean power
+between-repeat mean power: 3.4982 W
+between-repeat power SD: 0.0203 W
+between-repeat power CV: 0.580 percent
+between-repeat power range: 1.160 percent of the mean
+bus-voltage minimum across repeats: 4.780 V
+CPU frequency range across repeats: 1800000-1800000 kHz
+temperature range across repeats: 46.251-49.660 degrees C
+raw logs: measurements/baselines/controlled_idle_r1.csv through controlled_idle_r3.csv
+trial records: tables/measurement_trials_formal.csv
+
+Calibration status:
+The 0.002-ohm R002 shunt value is nominal and has no traceable external current
+calibration. Electrical zero current was not independently recorded in the final
+inline wiring because the Pi is both the measured load and the computer that
+powers and reads the INA226; a valid zero test would require a separate logic
+supply and I2C host. Zero-current characterization is therefore recorded as not
+performed and is not a readiness gate for the within-Raspberry-Pi comparative
+study. No zero correction will be inferred from idle current or applied.
+
+The selected measurement grounding instead consists of the nominal R002 shunt,
+verified INA226/ina2xx configuration, seller-stated +/-1% module accuracy as
+context only, TI INA226 specification/error-tool analysis over the pilot-derived
+current range, explicit sensitivity cases for undocumented shunt tolerance and
+temperature coefficient, repeatability evidence, fixed controls, and adjacent
+pre/post idle subtraction. These are sufficiently appropriate to proceed to the
+inference pilot and to support nominal non-traceably-calibrated within-platform
+comparisons. They do not establish traceable absolute current, power or energy
+accuracy.
+
+Three multimeter observations of 5.03 V were made between the 5 V line and
+ground at the current-monitor terminals with the idle Pi connected. They are a
+loaded Pi-input plausibility check, not a no-load supply reading or a calibration
+factor, because they were not simultaneous with the INA226 logs and the meter's
+traceable calibration status is not established.
+
+Final INA226 sampling choice
+The 2-millisecond sensor setting was rejected for the main measurements because
+the four-channel sysfs logger could not read every conversion. The logger was
+changed to read power1_input every poll and retain voltage/current as 20-ms audit
+channels. A 9-millisecond INA226 interval produced 1,073 observed power changes
+in a 10-second validation, consistent with the expected approximately 111-Hz
+conversion rate, with zero read errors. The logger oversamples this register
+with an approximately 2.4-millisecond observed polling interval.
+
+Final 9-millisecond controlled-idle characterization:
+repeat 1: 3.7642 W; failed thermal-equilibrium pilot, temperature slope -1.563 C/min
+repeat 2: 3.5179 W; valid
+repeat 3: 3.5161 W; valid
+repeat 4: 3.4762 W; valid replacement
+valid-repeat mean power: 3.5034 W
+valid-repeat power SD: 0.0236 W
+valid-repeat power CV: 0.673 percent
+valid-repeat power range: 1.191 percent of the mean
+valid-repeat bus-voltage minimum: 4.853 V
+valid-repeat temperature range: 45.764-50.147 degrees C
+frequency range: 1800000-1800000 kHz
+read errors: 0
+throttled after final baseline: 0x0
+raw logs: measurements/baselines/final_idle_9ms_r1.csv through final_idle_9ms_r4.csv
+
+Frozen pre-inference controls:
+INA226 update_interval requested/actual: 9/9 milliseconds
+raw power poll target: 2 milliseconds
+voltage/current audit poll target: 20 milliseconds
+CPU governor: performance
+CPU minimum/maximum frequency: 1800000/1800000 kHz
+logger affinity: CPU 2
+primary energy source: power1_input
+integration: trapezoidal integration over actual CLOCK_MONOTONIC timestamps
+
+Session handoff: 2026-07-30
+
+Physical information confirmed by user:
+- three multimeter readings across the voltage-sense terminals: 5.03 V, 5.03 V, 5.03 V;
+- supply: standard 5 V / 3 A charger;
+- Pi has no attached heatsink or fan;
+- a separate room fan was operating near the workbench, so the earlier
+  "passive_bare_board" cooling label is incomplete and must be revised to record
+  ambient room-fan airflow.
+
+Important interpretation:
+- power1_input is the INA226 hardware Power Register exposed and scaled by the
+  Linux ina2xx driver; the Python logger does not calculate power from voltage
+  and current;
+- current is derived from shunt voltage and the configured nominal 0.002-ohm
+  resistance;
+- energy is calculated later from timestamped power;
+- energy per inference will be a batch-derived average after adjacent idle
+  subtraction, not a directly resolved energy reading for each invocation;
+- no model has been loaded or invoked and no latency or model-energy result
+  exists yet.
+
+Files added or changed in the pre-inference instrumentation pass:
+- measure_power.py: reusable raw INA226/platform sampler;
+- measurements/baselines/: three 2-ms sampling-characterization logs and four
+  9-ms final-setting idle logs;
+- config/measurement_controls.toml: monitor sources, timing and trial policies;
+- tables/measurement_trials_formal.csv: expanded trial schema plus seven
+  baseline/pilot records;
+- tables/measurement_template.csv: eleven aggregate-result columns added,
+  with the existing 129 model/platform rows preserved;
+- INA226_LOGIC_WIRING_AND_ROADMAP.md: explicit batch-energy interpretation;
+- metadata/platform-records.txt: hardware, control and pilot evidence.
+
+Corrections identified at this handoff were resolved on 2026-08-04:
+1. monitor_sample_rate_hz now contains the physical conversion rate: 500 Hz for
+   the historical 2-ms characterization and 111.111 Hz for the selected 9-ms
+   records. Software polling remains in the interval fields.
+2. power_sample_duplicates was renamed to
+   consecutive_unchanged_power_values; unchanged quantized readings are not
+   treated as errors.
+3. Cooling records now identify the independently powered fan directly beside
+   the bare board.
+4. The 5.03-V comparison remains a plausibility check with no correction.
+5. The existing filename is retained to avoid proliferating files, but it is
+   explicitly treated as the append-only trial register.
+
+State immediately before user shutdown:
+- CPU governor was performance;
+- CPU minimum and maximum were both 1800000 kHz;
+- INA226 update_interval was 9 ms;
+- vcgencmd get_throttled returned 0x0.
+These runtime settings must be reapplied and read back after reboot; do not
+assume they persist.
+
+Next substantive work after review:
+1. make only the agreed corrections above;
+2. re-check INA226 binding, voltage, interval, CPU controls and throttling after
+   reboot;
+3. perform deployment/invocation smoke tests;
+4. implement and review the minimal inference pilot;
+5. determine warm-up and active-batch duration from pilot data;
+6. only then begin model energy measurements.
+
+Implementation update: 2026-08-04
+
+User-confirmed fixed cooling condition:
+- an independently powered fan is stationed directly beside the bare Raspberry
+  Pi board for every run;
+- the fan is outside the INA226 measurement boundary;
+- no unobserved fan model, distance or speed value is asserted. Its placement
+  is to remain unchanged during the study.
+
+Manual post-reboot preparation:
+- prepare_measurement_host.py now reads config/measurement_controls.toml,
+  locates and identifies the configured INA226, applies the selected 9-ms
+  update interval, changes the Raspberry Pi CPU policy to performance, fixes
+  minimum and maximum frequency to 1800000 kHz, and reads all controls back;
+- --check-only performs the same inspection without writing;
+- this is deliberately manual and is not installed as a boot service;
+- the inference runner performs the same read-only checks and refuses a trial
+  when the live state differs.
+
+Live preparation-script validation on 2026-08-04:
+- before preparation: update interval 35 ms, ondemand governor and 600000-kHz
+  minimum frequency; these were the three expected reboot reversions;
+- after manual preparation: update interval 9 ms, performance governor,
+  minimum/maximum/current frequency 1800000/1800000/1800000 kHz;
+- shunt read-back 2000 micro-ohms;
+- throttling 0x0;
+- bus voltage 5.011 V, current 0.825 A and power 4.125 W at the verification
+  instant;
+- all post-application checks passed.
+
+Logger correction and validation:
+- measure_power.py now timestamps the actual power read using its bracketing
+  monotonic timestamps and their midpoint;
+- primary power failures are independent of auxiliary/platform reads;
+- carried-forward auxiliary values retain a source timestamp and refresh flag;
+- output creation is collision-safe and arguments are validated;
+- missed deadlines, lateness and separate error categories are retained;
+- the logger can signal readiness and shut down cleanly under runner control;
+- it successfully moved from an inference-parent affinity of CPU 3 to CPU 2;
+- a 5-second validation at the selected 9-ms monitor interval produced 1,954
+  polls, 548 changed power values (approximately 110 per second), a 2.560-ms
+  mean poll gap and zero power, auxiliary or platform read errors;
+- its p95/max polling gaps were 5.501/12.817 ms, with eight gaps exceeding one
+  9-ms monitor interval. Actual timestamps make integration possible, but the
+  pilot must determine a defensible formal maximum-gap rule rather than
+  pretending these gaps do not occur.
+
+Inference-runner state:
+- run_inference_trial.py implements load/allocate, warm-up, settling, pre-idle,
+  repeated inference and post-idle in that order;
+- model loading, allocation, warm-up and settling occur outside the measured
+  three-window power trace;
+- the logger is pinned to CPU 2 and inference to CPU 3;
+- every invoke latency, failure, sample identity, phase boundary and raw power
+  reading is retained;
+- active energy is integrated over actual monotonic timestamps;
+- the matched idle baseline is the arithmetic mean of the time-weighted pre-
+  and post-idle mean powers; net energy is divided by successful invocations;
+- the runner never generates an input tensor and requires an NPZ input bank
+  plus provenance metadata explicitly identifying held-out data;
+- formal trials are refused while pilot-derived settings remain unresolved;
+- failed attempts receive a failure record and are not automatically retried.
+- the 113-column trial register now retains input provenance, settling time,
+  phase-level sample counts, p95/maximum gaps, over-interval gap counts,
+  separate error channels, load average and available memory.
+
+Held-out input decision and remaining blocker:
+- the user selected real held-out examples rather than synthetic tensors;
+- four source banks are required: CIFAR-10, Speech Commands features, VWW and
+  ToyADMOS features;
+- the same CIFAR-10 bank can be reshaped for the four flattened MLPs and the
+  same Speech Commands bank can be reshaped for dense_bottleneck_kws;
+- these banks are not present on the Raspberry Pi and must be exported from the
+  canonical Mac-side held-out arrays with exact preprocessing and sample IDs;
+- no model-energy trial has been run by the new runner.
+
+
+CURRENT PILOT AND SESSION-CONTROL UPDATE: 2026-08-24
+======================================================================
+
+This section supersedes the older future-work statements immediately above;
+the earlier text is retained as historical development provenance.
+
+Transferred package and deployment:
+- measurement_controls.toml is installed at the project root and exactly
+  matches the reviewed supplied file (SHA-256
+  6b92108d883730126f653597ce7fb3d58e3b3dc281efbbfa9a36e1f925b6f8f1);
+- prepare_measurement_host.py is restored at the project root and its default
+  path now refers to that configuration;
+- all four held-out input banks are installed and their manifest validation
+  passes;
+- all 43 FP32 and 43 INT8 artifacts passed file, manifest and ordered-bank
+  checks; and
+- all 86 artifacts loaded under ai-edge-litert 2.1.6, allocated tensors,
+  accepted the correct prepared held-out input, completed an invocation and
+  returned a valid output on this Raspberry Pi.
+
+First integrated pilots:
+- ten complete pilot trials were retained under measurements/pilots;
+- the conditions cover std_conv_32, dw_conv_64, dense_bottleneck_kws and
+  lowres_highchan_64 at FP32/INT8, plus two additional std_conv_32 INT8
+  repeats;
+- every attempt recorded zero invocation, primary-power, auxiliary, platform
+  and frequency-mismatch errors, with 0x0 start/end throttling flags;
+- the first two cooler std_conv_32 INT8 repeats measured 876.700 and 865.116
+  microjoules per inference (two-repeat sample CV 0.940 percent);
+- a third repeat started at 56.965 C rather than 50.147-52.095 C and measured
+  1373.470 microjoules per inference, 57.706 percent above the cooler-repeat
+  mean; and
+- these data demonstrate that clean throttling flags alone do not control
+  board-wide thermal/background state. They are integration evidence and do
+  not freeze a formal temperature or validity rule.
+
+Session controller:
+- scripts/run_measurement_session.py is the single plain-terminal entry point
+  for a scheduled block;
+- it prepares the post-reboot controls once, pins itself to CPU 0, keeps
+  inference on CPU 3 and logging on CPU 2, rejects Codex/VS Code/browser/
+  notebook processes, measures cooldown temperature and load, requires a
+  continuous declared cooldown interval, and rechecks the host before every
+  trial;
+- it freezes and rechecks schedule/configuration hashes, retains a session
+  summary and cooldown CSV, and stops without automatic retry on an invalid,
+  failed or incomplete attempt;
+- both session and one-trial non-blocking locks now prevent overlapping work;
+- resume verifies and skips matching terminal evidence without overwriting an
+  incomplete attempt; and
+- formal schedule generation requires all 86 conditions in each of exactly
+  three independently randomized repetitions (258 rows total).
+
+The retained quiet-host pilot schedule is
+schedules/pilot_std_conv_32_int8_quiet_10s.csv (SHA-256
+23f03a9cc81350eaebac535d1745675bd0adad7872c414a1770b0abce7893337).
+It contains the three completed quiet-host std_conv_32 INT8 repeats. Operating details
+and the plain-terminal command are in MEASUREMENT_SESSION_RUNNER.md.
+
+2026-08-25 first quiet-session attempt:
+- the first scheduled trial was rejected before logging or inference because a
+  provisional 49 C starting-temperature minimum rejected a valid 44.303 C
+  start;
+- the attempt contained zero inference observations and no raw power samples;
+- at the user's explicit request, its trial and session evidence directories
+  were deleted so the unchanged three-trial schedule can be started cleanly;
+- pilot mode now records lower starting temperatures without rejecting them,
+  while retaining the 55 C upper start limit and all other validity gates; and
+- the formal protocol now uses the supported maximum-only starting-temperature
+  policy; it does not invent or enforce a lower bound.
+
+2026-08-25 quiet-host repeatability pilot result:
+- session quiet_std32_int8_10s_s01 completed all three scheduled trials with
+  complete/valid status and no failed inferences or read errors;
+- net energy per inference was 1222.653, 1113.980 and 1169.909 microjoules
+  (mean 1168.847 microjoules; three-repeat sample CV 4.649 percent);
+- median invoke latency was 1.163, 1.171 and 1.200 ms (sample CV 1.659 percent);
+- starting temperature spanned 44.303-45.764 C, maximum logged temperature was
+  50.147 C, minimum bus voltage was 4.986 V, and throttling remained 0x0;
+- the next architecture-focused pilot is the 12-trial independently randomized
+  INT8 schedule schedules/pilot_primary_architecture_pairs_int8.csv, SHA-256
+  bedc937ea97821758269e5a06b5176c2575afba8e3f13a30b735a22fb2465c37;
+- it tests the two primary near-MAC standard/depthwise pairs within CIFAR-10
+  and Speech Commands, so dataset/task is held constant within each contrast;
+  and
+- additional calibration/error-sensitivity work is deferred while the core
+  energy logger remains active for the study outcome.
+
+2026-08-25 primary INT8 architecture-pair pilot result:
+- session primary_archpairs_int8_s01 completed all 12 scheduled trials; every
+  trial was complete/valid with no failed inference, sensor/platform read error,
+  frequency mismatch or throttling flag;
+- in the near-MAC CIFAR-10 pair, dw_conv_64 used 40.44 percent more net energy
+  and had 45.37 percent greater median invoke latency on average than
+  std_conv_32 across three matched repeats;
+- in the near-MAC Speech Commands pair, kws_dw_conv_64 used 49.04 percent more
+  net energy and had 56.57 percent greater median invoke latency on average
+  than kws_std_conv_32 across three matched repeats;
+- the direction was consistent in all six matched comparisons; and
+- full interpretation and repeat-level values are retained in
+  PRIMARY_ARCHITECTURE_PILOT_RESULTS.md.
+
+2026-08-25 formal protocol transition:
+- the pilot-supported protocol is frozen at 25 warm-up invocations, 5 seconds
+  settling, 10-second pre/active/post windows, the same fan directly beside the
+  board, cooldown at or below 48 C for 60 continuous seconds, no lower starting
+  temperature bound, 55 C maximum start and 63 C maximum during/end temperature;
+- the absolute adjacent-idle drift gate is 5 percent, minimum bus voltage is
+  4.90 V, and the formal maximum power-sample gap is 18 ms (two 9 ms INA226
+  update intervals; all 15 controlled pilot trials were below 6.5 ms);
+- measurement_controls.toml contains no unresolved formal placeholder;
+- additional absolute-calibration/shunt-sensitivity work is deferred, the
+  nominal R002 shunt is used without a fitted correction and absolute
+  traceability is not claimed;
+- resume verification now checks schedule-row/configuration/manifest hashes,
+  artifact and input-bank identity, runner/logger hashes, all four evidence
+  hashes and the matching formal-register row;
+- a reviewed complete invalid formal attempt is skipped without retry on an
+  explicit resumed session, while failed/incomplete/corrupt evidence blocks;
+- schedules/formal_rpi4_three_repeats.csv contains all 86 FP32/INT8 conditions
+  in each of three independently randomized repetitions (258 trials), using
+  declared master seed 20260825 and SHA-256
+  d3f9de0d011d9ec33c7f82e4dba0f6643cde0bee1d054ac5cd9990131fc3608b;
+- independent schedule audit and deterministic regeneration passed, the
+  32-field register is header-only and valid, and all 86 formal file-only dry
+  runs passed; and
+- the next action is formal_rpi4_s01, limited to ten newly completed trials, using the
+  command in hardware-run.txt Section 11.
+
+Frozen pre-formal SHA-256 identities:
+- measurement_controls.toml:
+  ecc70ad53090c386cf0dd48ad58ff3e37ac9f04f2d0d2af6a72afabdcf16b2f2;
+- scripts/run_measurement_session.py:
+  162c8477763767fed3f4caed2fed8b508c16e157c4022fa26f9554f895ab0cf6;
+- scripts/run_inference_trial.py:
+  c3c4692d30f46b97ce3ea1563c728f3e0db93b607472baf63c132a6732b0ce1e;
+- scripts/measure_power.py:
+  005665ff98dfb065502092c96541582955ca7b9fb1a40be18624e3e1755a4004;
+- prepare_measurement_host.py:
+  66a8e6b8bc7b37b6b30998716185e0084e0344eecbc2cfb3e5bce8e351ebedcf;
+- tables/tflite_manifest.json:
+  05b4db6214e5e06b0c9eb0b2526e23efc5990bee4f6b397ac7eb03008e067aab;
+- input_banks/input_bank_manifest.json:
+  d38163ef84c2ac1c7e0dcb488d9b33b580626103ab47111165aeb543cd12fbeb;
+- schedules/formal_rpi4_three_repeats.csv:
+  d3f9de0d011d9ec33c7f82e4dba0f6643cde0bee1d054ac5cd9990131fc3608b;
+  and
+- header-only tables/measurement_trials_formal.csv before the first formal
+  append: a3519c0d0778203143b5bec884eece48fb091ccda49940a174f39767857c85b9
+  (this register hash changes by design after each appended formal row).
+
+2026-08-25 network-controlled formal restart:
+- the first bounded ten-trial formal block passed the original gates, but raw
+  trace review and the system journal showed Wi-Fi/IPv6 address and
+  NetworkManager activity overlapping measurement windows;
+- those inspected outcomes were removed from the active formal dataset as one
+  complete protocol-quality block and preserved, without selective deletion,
+  under measurements/excluded/formal_v1_network_enabled_20260825/;
+- measurements/formal is empty, formal_rpi4_s01 is available, and the formal
+  register was restored to its original header-only SHA-256
+  a3519c0d0778203143b5bec884eece48fb091ccda49940a174f39767857c85b9;
+- the randomized 258-row schedule and master seed are unchanged;
+- measurement_controls.toml now freezes a manual network policy: Wi-Fi may be
+  used between blocks, but its radio must be disabled and wlan0 down throughout
+  every measurement session;
+- the controller verifies this before reserving a session ID, host preparation
+  verifies it again, and each trial records/checks the state at measurement
+  start and end;
+- Wi-Fi is not changed automatically by measurement software: after closing
+  Codex the operator runs `nmcli radio wifi off`, verifies `nmcli radio wifi`
+  prints `disabled`, performs the block, then runs `nmcli radio wifi on` for
+  review; and
+- revised SHA-256 identities are measurement_controls.toml
+  3a5236f9c70f48934375da1293f75e40e54391ef967f7e81fb8da955fc972cf1,
+  run_measurement_session.py
+  9dccc015527b62ad22ebc5432adfb7b622e09c9bf1902719f6b372b0c83bf819,
+  run_inference_trial.py
+  1c821b3a9e065bdc8891ac54792a5b415fe1f41560d7e7fb934767c61df99ff8,
+  and prepare_measurement_host.py
+4cb3290695a2dfb9472365110be0ce2e573fa677889ba4ab51715ab2a62f2709.
+
+2026-08-26 final validity review and formal restart preparation:
+- the first five Wi-Fi-disabled attempted formal conditions exposed a validity
+  scoping defect: dense_bottleneck_kws_fp32 was labelled invalid because of a
+  90.104933 ms logger stall after post-idle had ended, although the largest gap
+  relevant to integration was 7.152756 ms;
+- independent recomputation confirmed that all five raw phase energies,
+  matched-idle subtraction, invocation counts and latency summaries were
+  correct; the defect affected classification, not the measured energy;
+- unqualified power-gap and read-error diagnostics now cover only pre-idle
+  start through post-idle end plus the valid power samples bracketing those
+  boundaries. Complete logger lead/trail diagnostics are retained separately
+  under complete_logger_diagnostics;
+- measured-window primary, auxiliary and platform read errors must all be zero;
+  auxiliary voltage/current coverage is limited to a 60 ms maximum gap and
+  temperature/frequency coverage to a 600 ms maximum gap;
+- logger I2C bus/address and platform polling interval now come from the frozen
+  monitor configuration; logger lead, trail and overrun margins are also frozen;
+- the controller rechecks controller/runner/logger/host-preparation, manifest
+  and deployment-report identities before every newly started session trial;
+- sixteen regression tests cover tail-only stalls, measured-window stalls,
+  malformed and non-finite sensor data, strict configuration, frozen paths,
+  exclusive locking, invalid-trial resume and evidence tampering; all passed;
+- scripts/smoke_test_artifacts.py loaded all 86 artifacts with
+  ai-edge-litert/XNNPACK, invoked all 120 frozen inputs for each artifact and
+  observed 86 passes, zero failures and finite outputs throughout. The report
+  is metadata/deployment_smoke_report.json;
+- ANALYSIS_PLAN.md freezes linear primary outcome analysis, MACs and estimated
+  parameter bytes, task adjustment, 10,000 family-cluster bootstrap intervals,
+  Holm correction across four confirmatory pair/precision contrasts,
+  Benjamini-Hochberg correction across sixteen exploratory contrasts, technical
+  exclusions, failed-deployment treatment and two primary plus eight
+  sensitivity pairs;
+- the rejected preliminary trial directories, session and duplicate excluded
+  archive were deleted before the clean formal restart;
+- schedules/formal_rpi4_three_repeats.csv contains 258 trials with the same
+  declared seed/order and original clean trial IDs; its SHA-256 is
+  d3f9de0d011d9ec33c7f82e4dba0f6643cde0bee1d054ac5cd9990131fc3608b;
+- tables/measurement_trials_formal.csv is a fresh header-only register with
+  SHA-256 a3519c0d0778203143b5bec884eece48fb091ccda49940a174f39767857c85b9;
+- the complete formal preflight passed against configuration SHA-256
+  f1a3d0f28e911760652d8b09782f64f3e6e6e2a256fba6a4f35c01e976c6acbb
+  and deployment-report SHA-256
+  3b8b3ccf82bc87b9d19461ed6b8826b6b35e643d7825d543428fff2e3b97676c;
+  and
+- the next authorized operator action is the bounded formal command in
+  hardware-run.txt Section 11 after closing Codex/VS Code and disabling Wi-Fi.

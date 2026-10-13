@@ -1,0 +1,877 @@
+RASPBERRY PI HARDWARE-ENERGY RUN GUIDE
+======================================
+
+Purpose
+-------
+
+This guide explains how the Raspberry Pi measurement software is intended to
+be used, what the commands mean, what happens during a trial, and where the
+resulting evidence is stored.
+
+The software does not train or convert models. It measures the already frozen
+TensorFlow Lite artifacts using the already frozen measurement input banks.
+
+CURRENT RESTART STATUS — 26 AUGUST 2026
+---------------------------------------
+
+The five directories named formal_rpi4_r01_o001 through o005 were collected
+while validating the pipeline and must not be combined with the restarted
+formal corpus. They are retained as audit/validation evidence. Before another
+formal session:
+
+1. run the regression tests;
+2. create the all-86-artifact deployment smoke report;
+3. run the formal schedule check, which now requires that report; and
+4. use a fresh formal register/session namespace as documented below.
+
+The corrected validity code applies read errors and gap limits only to the
+measured pre-idle, active and post-idle interval (plus power samples needed to
+bracket integration boundaries). Complete logger lead/trail diagnostics remain
+in trial_summary.json but cannot falsely invalidate a measured trial.
+
+
+1. Essential terminology
+========================
+
+Condition
+---------
+
+One model at one precision on the Raspberry Pi. For example:
+
+    std_conv_32 at INT8
+
+The Raspberry Pi corpus contains 43 models and two precision conditions:
+
+    43 models x 2 precisions = 86 conditions
+
+
+Trial
+-----
+
+One attempted measurement of one condition. A trial includes warm-up,
+pre-idle, repeated inference, post-idle, logging, calculation and validity
+checks.
+
+
+Repetition
+----------
+
+One complete measurement of every condition. Three repetitions of the 86
+Raspberry Pi conditions produce:
+
+    86 conditions x 3 repetitions = 258 trials
+
+
+Schedule
+--------
+
+A CSV file that states which trials will run and in what order. The schedule
+contains the model, precision, repetition, execution order, artifact path,
+trial ID and randomization seed.
+
+The schedule is generated once and then retained. Resuming a session does not
+reshuffle it.
+
+
+Session
+-------
+
+One invocation of run_measurement_session.py. A session may execute an entire
+schedule or a deliberate portion of it. A unique session ID identifies its
+session-level records.
+
+
+Pilot measurement
+-----------------
+
+A pilot tests and refines the measurement procedure. Pilot results answer
+engineering questions such as:
+
+* Is 25 warm-up invocations sufficient?
+* Is a 10-second active window long enough to resolve net energy reliably?
+* Is the proposed temperature range achievable with the fixed fan placement?
+* Are the voltage, idle-drift and power-gap limits reasonable?
+* Does the logger remain reliable while inference runs?
+
+Pilot limits are provisional engineering gates. They may be revised using the
+pilot evidence, provided the revisions are documented before formal results
+are examined.
+
+
+Formal measurement
+------------------
+
+Formal measurements are the trials intended for the paper's final statistical
+analysis. They begin only after the pilot has fixed the measurement procedure.
+
+Before formal measurement, values such as warm-up count, window duration,
+temperature limits, cooling arrangement, idle-drift limit, power-gap limit and
+minimum voltage must be frozen in measurement_controls.toml. They must not be
+changed afterward merely because a formal result is inconvenient or
+unexpected.
+
+The word "formal" does not describe a different electrical measurement. It
+describes the evidential status of the trial: the procedure has been fixed and
+the result is eligible for the paper's predeclared analysis if it passes the
+validity rules.
+
+
+2. Program structure
+====================
+
+The single session command coordinates several programs:
+
+    scripts/run_measurement_session.py
+        |
+        +-- prepare_measurement_host.py
+        |     Applies and verifies Pi and INA226 controls.
+        |
+        +-- scripts/run_inference_trial.py
+              Runs one scheduled model/precision trial.
+                  |
+                  +-- scripts/measure_power.py
+                        Records raw INA226 and platform observations.
+
+The session controller does not replace the trial runner or power logger. It
+provides one controlled entry point that calls them in the frozen order.
+
+
+3. Required files on the Raspberry Pi
+=====================================
+
+The expected project layout is:
+
+    ~/edge-energy/
+    |-- measurement_controls.toml
+    |-- prepare_measurement_host.py
+    |-- scripts/
+    |   |-- run_measurement_session.py
+    |   |-- run_inference_trial.py
+    |   `-- measure_power.py
+    |-- schedules/
+    |   |-- pilot_std_conv_32_int8_quiet_10s.csv
+    |   |-- pilot_primary_architecture_pairs_int8.csv
+    |   `-- formal_rpi4_three_repeats.csv
+    |-- models/
+    |   `-- 43 FP32 and 43 INT8 .tflite artifacts
+    |-- input_banks/
+    |   |-- input_bank_manifest.json
+    |   `-- four measurement-bank NPZ files
+    `-- tables/
+        |-- tflite_manifest.json
+        |-- measurement_trials_formal.csv
+        `-- measurement-record-schema.md
+
+The session command must be run on the Raspberry Pi, not on the Mac.
+
+
+4. Pre-run physical and operating-system checklist
+==================================================
+
+Before starting a pilot or formal session:
+
+1. Use the corrected power cable and confirmed INA226 current path.
+2. Use the same independently powered fan, placement and airflow intended for
+   all subsequent Raspberry Pi measurements.
+3. Reboot after any undervoltage or throttling event so latched historical
+   flags can clear.
+4. Confirm:
+
+       vcgencmd get_throttled
+
+   returns:
+
+       throttled=0x0
+
+5. Close Codex, VS Code, browsers, Jupyter and notebooks.
+6. Open one ordinary local Pi terminal, then disable Wi-Fi with:
+
+       nmcli radio wifi off
+
+7. Verify the result with:
+
+       nmcli radio wifi
+
+   It must print `disabled`. The controller independently rejects the session
+   if the radio is enabled or wlan0 is not down.
+8. Ensure the INA226 remains visible at I2C address 0x40.
+9. Activate the project virtual environment before running the controller.
+
+The fan is a manual physical control. The software cannot determine whether it
+is switched on or whether its position has changed.
+
+
+5. Completed pilot commands
+===========================
+
+The following quiet-host pilot was run on the Raspberry Pi and completed all
+three trials successfully:
+
+    cd ~/edge-energy
+    source .venv/bin/activate
+
+    python scripts/run_measurement_session.py run \
+      --schedule schedules/pilot_std_conv_32_int8_quiet_10s.csv \
+      --session-id quiet_std32_int8_10s_s01 \
+      --cooldown-max-c 48 \
+      --cooldown-stable-s 60 \
+      --temperature-poll-s 5 \
+      --max-cooldown-wait-s 1800 \
+      --warmup-count 25 \
+      --settle-s 5 \
+      --window-s 10 \
+      --start-temp-max-c 55 \
+      --end-temp-max-c 63 \
+      --max-abs-idle-drift-pct 5 \
+      --max-power-gap-ms 50 \
+      --minimum-bus-voltage-v 4.90
+
+This schedule is intended to run three new std_conv_32 INT8 pilot trials. It
+does not run all 258 formal trials.
+
+That quiet-host pilot completed successfully on 2026-08-25: all three trials
+were complete and valid. The subsequent test targeted architecture rather than
+dataset. It contained two primary near-MAC-matched standard/depthwise pairs:
+
+* CIFAR-10: std_conv_32 versus dw_conv_64 (1.07 percent MAC difference);
+* Speech Commands: kws_std_conv_32 versus kws_dw_conv_64 (0.20 percent MAC
+  difference).
+
+Each pair holds task and input representation constant. All four artifacts are
+INT8, and each is measured three times in independently randomized within-repeat
+order. The 12-trial schedule is:
+
+    schedules/pilot_primary_architecture_pairs_int8.csv
+
+Its SHA-256 is:
+
+    bedc937ea97821758269e5a06b5176c2575afba8e3f13a30b735a22fb2465c37
+
+The following primary INT8 architecture test was subsequently run and completed
+all 12 trials successfully:
+
+    cd ~/edge-energy
+    source .venv/bin/activate
+
+    python scripts/run_measurement_session.py run \
+      --schedule schedules/pilot_primary_architecture_pairs_int8.csv \
+      --session-id primary_archpairs_int8_s01 \
+      --cooldown-max-c 48 \
+      --cooldown-stable-s 60 \
+      --temperature-poll-s 5 \
+      --max-cooldown-wait-s 1800 \
+      --warmup-count 25 \
+      --settle-s 5 \
+      --window-s 10 \
+      --start-temp-max-c 55 \
+      --end-temp-max-c 63 \
+      --max-abs-idle-drift-pct 5 \
+      --max-power-gap-ms 50 \
+      --minimum-bus-voltage-v 4.90
+
+This architecture test defers additional instrument-calibration and shunt-error
+sensitivity work. Power logging remains enabled because net board-level energy
+per inference is the study outcome.
+
+The primary architecture-pilot result was directionally consistent in all six
+matched comparisons:
+
+* within CIFAR-10, dw_conv_64 used 40.44 percent more net energy and had 45.37
+  percent greater median invocation latency than std_conv_32 on average;
+* within Speech Commands, kws_dw_conv_64 used 49.04 percent more net energy and
+  had 56.57 percent greater median invocation latency than kws_std_conv_32 on
+  average; and
+* all 12 trials completed validly, without failed inference, read error,
+  frequency mismatch or throttling.
+
+The repeat-level results and interpretation boundaries are recorded in
+PRIMARY_ARCHITECTURE_PILOT_RESULTS.md.
+
+
+Architecture-pilot std_conv_32 variability
+------------------------------------------
+
+The three std_conv_32 INT8 energy estimates in the architecture pilot were
+1211.374, 1055.229 and 1227.952 microjoules per inference. Their sample CV was
+8.18 percent. Inspection of raw_power.csv and invocation_latency.csv established
+that the lower second repeat was not a logger failure or a handful of outliers:
+
+* its median invocation latency was consistently lower at 1.152227 ms, compared
+  with 1.242504 and 1.277872 ms in the other repeats;
+* the speed difference persisted across every one-second part of the active
+  window and across the deterministic input sequence;
+* its post-idle trace also contained three elevated approximately one-second
+  intervals around 2.71-2.73 W, raising post-idle mean power to 2.604 W versus
+  2.528 W before inference and therefore depressing the net-energy estimate;
+* frequency remained fixed at 1.8 GHz, minimum bus voltage remained above
+  5.01 V, and no read error, throttling event or excessive sampling gap was
+  recorded; and
+* the trial met every predeclared pilot validity criterion and is retained.
+
+This behaviour means the 8.18 percent CV contains genuine runtime variation as
+well as sensitivity to adjacent-idle background activity. It does not overturn
+the matched architecture result, whose direction was consistent and whose
+effect was substantially larger.
+
+The first bounded formal block subsequently revealed Wi-Fi/IPv6 address and
+NetworkManager activity overlapping measurement windows. Those preliminary
+outcomes and their duplicate archive were deleted. The active formal directory
+and 32-field register are empty. The schedule and random order were not
+changed. The revised host policy permits networking between blocks for
+Codex review but requires the Wi-Fi radio to be disabled throughout every
+measurement session.
+
+
+6. Meaning of the pilot flags
+=============================
+
+--schedule
+    The CSV containing the trials and their order.
+
+--session-id
+    A unique name for this invocation. It also names the session evidence
+    directory. An existing session directory is never overwritten.
+
+--cooldown-max-c 48
+    Before each trial, wait until the SoC temperature is no higher than 48 C.
+
+--cooldown-stable-s 60
+    The temperature must remain at or below 48 C continuously for 60 seconds.
+    If it rises above 48 C, the 60-second timer starts again.
+
+--temperature-poll-s 5
+    Read temperature and throttling state every five seconds during cooldown.
+
+--max-cooldown-wait-s 1800
+    Stop the session if the required cooldown is not achieved within 1,800
+    seconds, or 30 minutes, before a trial.
+
+--warmup-count 25
+    Perform 25 unmeasured inference invocations before the measured windows.
+    This initializes the interpreter and exercises runtime and cache paths.
+
+--settle-s 5
+    Wait five seconds after warm-up and before starting the power logger's
+    measured windows.
+
+--window-s 10
+    Request a 10-second pre-idle window, a 10-second repeated-inference window
+    and a 10-second post-idle window.
+
+--start-temp-max-c 55
+    After warm-up and settling, the measured trial must begin at or below 55 C.
+    The pilot records the actual starting temperature but imposes no lower
+    bound. The frozen formal protocol also uses this upper-bound-only policy;
+    it does not impose a lower starting-temperature limit.
+
+--end-temp-max-c 63
+    The end temperature and every temperature observed during the measured
+    windows must not exceed 63 C.
+
+--max-abs-idle-drift-pct 5
+    The absolute percentage difference between pre-idle and post-idle mean
+    power must not exceed 5 percent.
+
+--max-power-gap-ms 50
+    The longest gap between valid primary power timestamps must not exceed
+    50 milliseconds.
+
+--minimum-bus-voltage-v 4.90
+    The lowest INA226 bus-voltage observation must be at least 4.90 V.
+
+The flags above document the completed pilot commands. In formal mode, the
+corresponding measurement controls are read from measurement_controls.toml and
+are not repeated on the command line. The frozen formal values are:
+
+* 25 unmeasured warm-up invocations;
+* 5 seconds settling;
+* 10-second pre-idle, active and post-idle windows;
+* start temperature no higher than 55 C, with no lower bound;
+* end and maximum measured temperature no higher than 63 C;
+* absolute adjacent-idle mean-power drift no greater than 5 percent;
+* maximum primary power-sample gap of 18 ms;
+* zero primary, auxiliary and platform read errors in the measured interval;
+* maximum auxiliary voltage/current coverage gap of 60 ms;
+* maximum temperature/frequency coverage gap of 600 ms;
+* minimum bus voltage of 4.90 V; and
+* the same independently powered fan directly beside the board; and
+* Wi-Fi radio disabled with wlan0 down throughout measurement.
+
+
+7. What happens when a session command starts
+=============================================
+
+Step 1: Validate the schedule
+-----------------------------
+
+The controller checks the CSV header, trial IDs, order numbers, repetitions,
+models, precisions and artifact paths.
+
+
+Step 2: Verify model artifacts
+------------------------------
+
+Every scheduled TFLite artifact is compared with the frozen manifest using its
+file size and SHA-256. A missing, damaged or replaced artifact stops the
+session before measurement.
+
+
+Step 3: Reserve the measurement session
+---------------------------------------
+
+The controller creates a unique session directory and acquires a non-blocking
+session lock. A second session controller cannot run concurrently.
+
+
+Step 4: Check foreground applications
+-------------------------------------
+
+The controller refuses to continue if it detects applications such as Codex,
+VS Code, Chrome, Chromium, Jupyter or an IPython kernel belonging to the user.
+It also checks the frozen network policy before creating the session directory:
+the NetworkManager Wi-Fi radio must be disabled and wlan0 must be down.
+
+
+Step 5: Divide CPU responsibilities
+-----------------------------------
+
+The intended allocation is:
+
+    CPU 0: session controller
+    CPU 2: INA226 power logger
+    CPU 3: LiteRT inference
+    CPU 1: operating-system/background capacity
+
+Inference and logging are separated to reduce direct scheduling competition.
+
+
+Step 6: Obtain sudo authorization
+---------------------------------
+
+The controller may ask for the Pi password once. Sudo is used only to write
+the protected sysfs controls. Inference and logging run as the ordinary user.
+
+
+Step 7: Prepare and verify the host
+-----------------------------------
+
+prepare_measurement_host.py:
+
+* finds the INA226 at I2C 1-0040;
+* verifies the ina2xx driver and INA226 hwmon node;
+* requests a 9 ms monitor update interval;
+* sets the CPU governor to performance;
+* fixes CPU minimum and maximum frequency to 1.8 GHz;
+* verifies that the Wi-Fi radio is disabled and wlan0 is down without changing
+  the radio itself;
+* reads back the update interval and 0.002-ohm shunt setting;
+* reads voltage, current, power, temperature, throttling, load, memory and CPU
+  policies; and
+* stops if the resulting controls do not match measurement_controls.toml.
+
+
+Step 8: Cool the Pi before each trial
+------------------------------------
+
+Temperature, throttling and load average are recorded every five seconds. The
+trial cannot proceed unless throttling remains 0x0 and temperature stays at or
+below 48 C for 60 continuous seconds.
+
+
+Step 9: Recheck the host
+------------------------
+
+Immediately before the trial, the controller verifies that the INA226 and CPU
+controls have not changed and checks foreground applications again.
+
+
+Step 10: Run one model trial
+----------------------------
+
+run_inference_trial.py:
+
+* verifies the exact TFLite artifact;
+* verifies and loads the appropriate input bank;
+* pins inference to CPU 3;
+* loads the LiteRT interpreter with one thread;
+* prepares inputs in the model's required shape and precision;
+* performs warm-up and settling;
+* launches measure_power.py on CPU 2;
+* measures pre-idle, repeated inference and post-idle; and
+* calculates energy and latency summaries.
+
+
+Step 11: Validate the result
+----------------------------
+
+The trial is invalid if it observes an invocation failure, primary power-read
+failure, CPU-frequency mismatch, throttling flag, excessive idle drift,
+excessive power gap, low voltage or excessive temperature.
+
+A completed but invalid formal trial is retained rather than silently deleted
+or overwritten, and the session continues to the next scheduled condition.
+
+
+8. What is directly measured and what is calculated
+===================================================
+
+Direct INA226/platform observations
+-----------------------------------
+
+* timestamped board-input power;
+* bus voltage;
+* shunt voltage;
+* current;
+* Pi SoC temperature; and
+* CPU frequency.
+
+The logger attempts to read power approximately every 2 ms. The INA226 result
+physically updates approximately every 9 ms, so consecutive software polls can
+legitimately contain the same hardware value.
+
+
+Direct software timing
+----------------------
+
+Each successful interpreter.invoke() call is timed using the monotonic clock.
+Input assignment and output retrieval occur inside the active energy window,
+but reported invocation latency covers invoke() itself.
+
+
+Calculated quantities
+---------------------
+
+The software integrates power over actual monotonic timestamps for each
+measurement phase.
+
+    matched idle power =
+        (pre-idle mean power + post-idle mean power) / 2
+
+    matched idle energy for active window =
+        matched idle power x actual active duration
+
+    net inference-window energy =
+        measured active energy - matched idle energy
+
+    net energy per inference =
+        net inference-window energy / successful inference count
+
+The final quantity is therefore a batch-derived average net board-level energy
+per successful inference. It is not a separately measured energy pulse for
+every invocation.
+
+
+9. Files generated by a session
+================================
+
+Session-level records
+---------------------
+
+Stored under:
+
+    ~/edge-energy/measurements/sessions/<session-id>/
+
+Files include:
+
+session_summary.json
+    Session status, hashes, controls, completed trials, skipped trials and any
+    terminal error.
+
+host_preparation.txt
+    Complete output from applying and verifying the Pi and INA226 controls.
+
+cooldown_temperature.csv
+    Temperature, throttling, load average and eligible cooldown duration before
+    every scheduled trial.
+
+console/<trial-id>.txt
+    Captured terminal output from each one-trial runner.
+
+
+Pilot trial evidence
+--------------------
+
+Stored under:
+
+    ~/edge-energy/measurements/pilots/<trial-id>/
+
+
+Formal trial evidence
+---------------------
+
+Stored under:
+
+    ~/edge-energy/measurements/formal/<trial-id>/
+
+
+Each trial directory contains
+-----------------------------
+
+raw_power.csv
+    Timestamped INA226 power, voltage/current audit readings, temperature,
+    frequency and read-error information.
+
+invocation_latency.csv
+    One row for every attempted inference, containing timestamps, latency,
+    success status and any error.
+
+phase_events.csv
+    Timestamps marking warm-up, settling, logger, pre-idle, active and
+    post-idle events.
+
+trial_summary.json
+    Trial identity, configuration, software information, artifact/input
+    identity, calculated energy and latency, validity and exclusion reasons.
+
+logger_output.txt
+    The power logger's final row and error counts or any logger failure output.
+
+Formal trials additionally append one 32-field summary row to the register
+passed through --register. No new TFLite artifacts or trained models are
+created by measurement.
+
+
+10. Declared seed and formal schedule generation
+================================================
+
+A seed is an integer that initializes the schedule's pseudorandom shuffling.
+Using the same seed, manifest and generator code reproduces the same order.
+
+"Declared" means the seed is selected and recorded before examining formal
+energy outcomes. This prevents the order from being changed after seeing which
+ordering produces preferable results.
+
+The seed affects trial order only. It does not change trained weights,
+quantization, input-bank contents or input ordering inside a trial.
+
+The declared formal master seed is:
+
+    20260825
+
+The corrected protocol uses the same declared seed and randomized condition
+order but a new trial-ID prefix, so the five pipeline-validation directories
+cannot be mistaken for restarted formal evidence. It was generated with:
+
+    python scripts/run_measurement_session.py schedule \
+      --output schedules/formal_rpi4_three_repeats.csv \
+      --phase formal \
+      --repeats 3 \
+      --seed 20260825 \
+      --id-prefix formal_rpi4
+
+Flag meanings:
+
+--output
+    Path for the newly generated schedule CSV. Existing files are not
+    overwritten.
+
+--phase formal
+    Requires all manifest models, both FP32 and INT8, and exactly three
+    repetitions.
+
+--repeats 3
+    Places each of the 86 conditions into the schedule three times.
+
+--seed 20260825
+    Produces the reproducible randomized order.
+
+--id-prefix formal_rpi4
+    Prefix used when generating unique trial IDs.
+
+The frozen schedule SHA-256 is:
+
+    d3f9de0d011d9ec33c7f82e4dba0f6643cde0bee1d054ac5cd9990131fc3608b
+
+Independent regeneration produced a byte-identical file.
+
+
+11. Preflight and first bounded restarted formal command
+========================================================
+
+The code tests, all-artifact smoke test and formal preflight have already
+passed. Their current evidence is frozen. Do not rerun the smoke command against
+the existing report: it deliberately refuses to overwrite it. After an
+authorized software change, intentionally remove the stale report and rerun:
+
+    cd ~/edge-energy
+    source .venv/bin/activate
+    python -m unittest discover -s tests -v
+    taskset -c 3 python scripts/smoke_test_artifacts.py \
+      --output metadata/deployment_smoke_report.json
+
+The smoke command must finish with `status=passed`, 86 passed artifacts and no
+failed artifact. It verifies allocation, runtime I/O metadata, every invocation
+and finite outputs. The formal preflight then verifies the smoke report against
+the current configuration, runner, manifests, artifacts and input banks:
+
+    python scripts/run_measurement_session.py check \
+      --schedule schedules/formal_rpi4_three_repeats.csv \
+      --register tables/measurement_trials_formal.csv
+
+The check must print `status=valid`.
+
+After closing Codex, VS Code, browsers and notebooks, run this from the ordinary
+Pi terminal:
+
+    nmcli radio wifi off
+    nmcli radio wifi
+
+The second command must print `disabled`. It is the first verification before
+the measurement command. Then run:
+
+    cd ~/edge-energy
+    source .venv/bin/activate
+
+    python scripts/run_measurement_session.py run \
+      --schedule schedules/formal_rpi4_three_repeats.csv \
+      --session-id formal_rpi4_s01 \
+      --cooldown-max-c 48 \
+      --cooldown-stable-s 60 \
+      --temperature-poll-s 5 \
+      --max-cooldown-wait-s 1800 \
+      --register tables/measurement_trials_formal.csv \
+      --max-trials 10
+
+In formal mode, warm-up, settling, window duration and validity limits are read
+from the frozen TOML rather than supplied as provisional command-line values.
+The controller checks Wi-Fi before reserving the session ID, host preparation
+checks it again, and every trial records and verifies the radio/interface state
+at both the start and end of its measured windows.
+
+This first block attempts at most ten newly completed trials. A technically
+invalid but complete formal trial is retained and the session continues. An
+execution failure, interrupted power, control mismatch, cooldown timeout or
+manual interruption stops it. Do not add pilot flags for warm-up,
+settling, measurement windows or validity thresholds: formal mode reads and
+verifies those values from the frozen TOML.
+
+
+12. Failure, deliberate splitting and resumption
+================================================
+
+There are no automatic retries.
+
+If a new trial fails:
+
+* the session stops;
+* partial evidence is retained;
+* the trial directory is not overwritten; and
+* there is no automatic retry.
+
+A complete but invalid formal attempt is recorded in the formal register and
+the same session continues. It is not silently replaced. A failed or incomplete
+directory stops the session and remains a blocker requiring explicit
+investigation before any schedule amendment.
+
+To deliberately stop after a limited number of newly completed trials, add:
+
+    --max-trials N
+
+For example:
+
+      --max-trials 10
+
+After the session exits, networking may be restored for Codex review with:
+
+    nmcli radio wifi on
+
+The session then records a planned stop after ten newly completed trials.
+
+To continue the same frozen schedule after a later clean boot:
+
+* use a new session ID;
+* use the same schedule and formal register; and
+* add --resume.
+
+Before skipping prior evidence, the controller verifies schedule-row identity,
+configuration and manifest hashes, artifact and input-bank identity,
+runner/logger hashes, all four raw evidence hashes and the matching formal
+register row. It accepts matching complete valid trials and, after the explicit
+--resume action, matching complete invalid formal attempts.
+
+
+13. Approximate session duration
+================================
+
+With the pilot settings, every trial contains at least:
+
+* 60 seconds of confirmed cooldown eligibility;
+* 5 seconds settling;
+* 10 seconds pre-idle;
+* 10 seconds active inference; and
+* 10 seconds post-idle.
+
+That is at least 95 seconds per trial before warm-up, logger lead/trail,
+software checks and any additional cooling time. Ten formal trials therefore
+take at least about 16 minutes plus those additional costs.
+
+If the same timing were eventually used for all 258 trials, the theoretical
+minimum would already exceed 6.8 hours. Real duration would be longer and may
+span clean boots. This is why --max-trials and --resume exist.
+
+
+14. Formal readiness findings
+=============================
+
+The earlier bounded findings are resolved:
+
+1. Pilot-supported operational and validity controls are frozen with no
+   invented lower starting-temperature bound.
+2. Formal configuration keys agree with both the controller and one-trial
+   runner.
+3. Independent session/trial locks and full resume-integrity checks are active.
+4. The fresh header-only 32-field formal register passes validation.
+5. The 258-row schedule and all artifact/input-bank identities pass.
+6. All 86 artifacts loaded and invoked every one of their 120 bank inputs;
+   every deployment passed and every returned output was finite.
+7. Sixteen adversarial regression tests pass, covering measured-window versus
+   logger-tail gaps, malformed/non-finite sensor rows, strict configuration,
+   frozen paths, exclusive locking, invalid-trial resume and evidence tampering.
+8. Statistical scale, intervals, multiplicity, exclusions, deployment failure
+   treatment and two-plus-eight matched-pair set are frozen in ANALYSIS_PLAN.md.
+
+Frozen pre-formal file identities:
+
+    measurement_controls.toml
+    f1a3d0f28e911760652d8b09782f64f3e6e6e2a256fba6a4f35c01e976c6acbb
+
+    scripts/run_measurement_session.py
+    d2610e92545d2840bbd45cec0fcb3474c98b49c909867262b567eb993f9b5fc4
+
+    scripts/run_inference_trial.py
+    6f920e97dce029cc9dcf76928b30fbdecbfed00dd9bfb2ea6fee323d2ccec8b5
+
+    scripts/measure_power.py
+    744350162b6df522b02a6a5f371da7808cb0864452aa3f2e1e4577f5c51f9bba
+
+    prepare_measurement_host.py
+    4cb3290695a2dfb9472365110be0ce2e573fa677889ba4ab51715ab2a62f2709
+
+    metadata/deployment_smoke_report.json
+    3b8b3ccf82bc87b9d19461ed6b8826b6b35e643d7825d543428fff2e3b97676c
+
+    schedules/formal_rpi4_three_repeats.csv
+    d3f9de0d011d9ec33c7f82e4dba0f6643cde0bee1d054ac5cd9990131fc3608b
+
+The register's initial header-only hash is
+a3519c0d0778203143b5bec884eece48fb091ccda49940a174f39767857c85b9;
+it necessarily changes whenever a formal row is appended.
+
+The fan remains a manual physical control: confirm that it is running and in
+the same directly-adjacent position before every session block.
+
+
+15. Short operational summary
+=============================
+
+For now:
+
+1. Close Codex, VS Code, browsers and notebooks.
+2. Confirm the fan is running directly beside the board in its fixed position.
+3. Run `nmcli radio wifi off`, then confirm `nmcli radio wifi` prints
+   `disabled`.
+4. Run the ten-trial `formal_rpi4_s01` command in Section 11.
+5. Run `nmcli radio wifi on` only after the measurement session exits.
+6. Review the session summary, register rows and validity outcomes before the
+   next block.
+7. After a clean boot, continue with a new session ID and --resume.

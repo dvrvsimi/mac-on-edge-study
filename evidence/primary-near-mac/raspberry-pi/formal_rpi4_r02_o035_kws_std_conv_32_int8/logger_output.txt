@@ -1,0 +1,6 @@
+raw_log=/home/dvrvsimi/edge-energy/measurements/formal/formal_rpi4_r02_o035_kws_std_conv_32_int8/raw_power.csv
+rows=14486
+valid_power_reads=14486
+power_read_errors=0
+aux_read_errors=0
+platform_read_errors=0

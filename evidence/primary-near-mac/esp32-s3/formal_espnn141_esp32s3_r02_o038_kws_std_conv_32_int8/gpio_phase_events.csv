@@ -1,0 +1,3 @@
+event_index,edge,monotonic_ns,line_offset,global_seqno,line_seqno
+0,rising,44823456985724,17,,
+1,falling,44833467761891,17,,

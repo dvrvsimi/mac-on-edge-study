@@ -1,0 +1,49 @@
+{
+  "accepted_trial_count": 129,
+  "analysis_manifest_sha256": "cd3d1f5778305ec49a41e2fcd9f6bbbf5afd5d121b7e55b6162d0944cf514619",
+  "artifact_hash_mismatches": 0,
+  "audit_date": "2026-10-13",
+  "audit_status": "pass",
+  "auxiliary_over_primary_trial_ratio_max": 1.151294469521027,
+  "auxiliary_over_primary_trial_ratio_median": 1.0701174646511469,
+  "auxiliary_over_primary_trial_ratio_min": 0.9774831393446493,
+  "conformance_classification_comparisons": 5040,
+  "conformance_classifier_decision_mismatches": 1,
+  "conformance_model_count": 43,
+  "cross_platform_log_energy_pearson_r": 0.9305277430482207,
+  "firmware_build_count": 1,
+  "headline_correlations": {
+    "esp32_s3_log10_mac_pearson_r": 0.8768189288001964,
+    "esp32_s3_raw_mac_pearson_r": 0.7817381517330326,
+    "raspberry_pi_4_log10_mac_pearson_r": 0.9734049197669308,
+    "raspberry_pi_4_raw_mac_pearson_r": 0.9141890219946959
+  },
+  "incremental_active_power_mW_max": 201.38691600466584,
+  "incremental_active_power_mW_min": 153.94257445857767,
+  "input_bank_hash_mismatches": 0,
+  "interpretation_limits": [
+    "Absolute INA226 current, power and energy are nominal and not traceably calibrated.",
+    "The voltage-times-current channel has a different absolute scale but preserves condition ordering.",
+    "GPIO4 phase signalling adds a small consistent active-only load that was not independently metered.",
+    "One classification comparison changed predicted class in desktop-versus-ESP32 conformance testing.",
+    "Results are from one ESP32-S3 unit with three technical repetitions per condition."
+  ],
+  "matched_idle_power_mW_max": 249.34996170775412,
+  "matched_idle_power_mW_min": 245.03562487109377,
+  "maximum_latency_recomputation_error_ms": 0.0,
+  "maximum_net_energy_recomputation_error_uJ": 0.0,
+  "maximum_phase_energy_recomputation_error_uJ": 0.0,
+  "model_condition_count": 43,
+  "primary_pair_esp32_depthwise_over_standard": {
+    "CIFAR-10": 1.8239475817555095,
+    "Speech Commands": 1.8889060783792389
+  },
+  "primary_power_smallest_observed_step_W": 0.03125,
+  "primary_vs_auxiliary_condition_log_pearson_r": 0.9991431694764512,
+  "primary_vs_auxiliary_condition_raw_pearson_r": 0.9984166790252945,
+  "primary_vs_auxiliary_condition_spearman_rho": 0.9986408939897312,
+  "raw_energy_recomputation_mismatches": 0,
+  "raw_evidence_hash_mismatches": 0,
+  "technical_repetitions_per_model": 3,
+  "validator_sha256": "5470f84582f6cdd78bd0146458691d3fe4555ebd1c536bdbe79f130d13541b8e"
+}

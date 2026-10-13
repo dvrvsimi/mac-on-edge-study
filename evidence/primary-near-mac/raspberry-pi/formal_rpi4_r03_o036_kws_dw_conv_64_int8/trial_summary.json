@@ -1,0 +1,311 @@
+{
+  "active_window_scope": "Energy includes input tensor assignment, invoke, and output retrieval; per-invocation latency times invoke only.",
+  "artifact": {
+    "path": "/home/dvrvsimi/edge-energy/models/kws_dw_conv_64_int8.tflite",
+    "sha256": "aa6312e10ea7516b9ca8f05308f29be8929ee79a5ab3e20086f194b4f6fa9dfc",
+    "size_bytes": 37088
+  },
+  "configuration": {
+    "host": {
+      "network_policy": "Wi-Fi may be enabled between blocks; close networked applications and disable the Wi-Fi radio before measurement, then re-enable it only after the session exits",
+      "required_wifi_interface_operstate": "down",
+      "required_wifi_radio_state": "disabled",
+      "wifi_interface": "wlan0"
+    },
+    "logger_lead_s": 0.25,
+    "logger_overrun_margin_s": 2.0,
+    "logger_trail_s": 0.25,
+    "monitor": {
+      "absolute_energy_traceable": false,
+      "auxiliary_voltage_current_poll_interval_ms": 20,
+      "calibration_grounding_status": "sufficient for within-platform comparative inference measurement; absolute energy is not traceably calibrated",
+      "current_offset_applied": false,
+      "current_scale_policy": "nominal 0.002-ohm R002 shunt with no fitted correction; absolute traceability is not claimed and additional shunt sensitivity work is deferred",
+      "driver": "ina2xx",
+      "external_calibration_performed": false,
+      "i2c_address": 64,
+      "i2c_bus": 1,
+      "model": "INA226",
+      "platform_poll_interval_ms": 200,
+      "raw_current_source": "curr1_input",
+      "raw_power_source": "power1_input",
+      "raw_voltage_source": "in1_input",
+      "reference_voltage_check_status": "complete: three non-simultaneous 5.03-V loaded Pi-input readings at module terminals; plausibility evidence only",
+      "require_address_confirmation_before_activation": true,
+      "require_external_calibration": false,
+      "require_reference_voltage_check": true,
+      "require_update_interval_readback": true,
+      "require_zero_offset_disclosure": true,
+      "sensor_poll_interval_ms": 2,
+      "shunt_resistor_uohm": 2000,
+      "update_interval_actual_ms": 9,
+      "update_interval_requested_ms": 9,
+      "zero_current_characterization_performed": true,
+      "zero_current_offset_mA": -0.07,
+      "zero_offset_policy": "completed four final-condition 3.3-V Arduino Nano zero-load repeats: repeat-level mean -0.070000 mA across 16000 valid samples, with no read errors or systematic within-run drift; retain for audit and apply no offset correction"
+    },
+    "path": "/home/dvrvsimi/edge-energy/measurement_controls.toml",
+    "runtime": {
+      "backend": "XNNPACK",
+      "cpu_frequency_khz": 1800000,
+      "cpu_governor": "performance",
+      "implementation": "ai-edge-litert",
+      "inference_cpu_affinity": [
+        3
+      ],
+      "logger_cpu_affinity": [
+        2
+      ],
+      "threads": 1,
+      "timebase": "CLOCK_MONOTONIC",
+      "version": "2.1.6"
+    },
+    "settle_s": 5.0,
+    "sha256": "f1a3d0f28e911760652d8b09782f64f3e6e6e2a256fba6a4f35c01e976c6acbb",
+    "validity_limits": {
+      "end_temp_max_c": 63.0,
+      "max_abs_idle_drift_pct": 5.0,
+      "max_power_gap_ms": 18.0,
+      "minimum_bus_voltage_v": 4.9,
+      "start_temp_max_c": 55.0,
+      "start_temp_min_c": null
+    },
+    "warmup_count": 25,
+    "window_target_s": 10.0
+  },
+  "evidence": {
+    "latency": "measurements/formal/formal_rpi4_r03_o036_kws_dw_conv_64_int8/invocation_latency.csv",
+    "logger_output": "measurements/formal/formal_rpi4_r03_o036_kws_dw_conv_64_int8/logger_output.txt",
+    "phases": "measurements/formal/formal_rpi4_r03_o036_kws_dw_conv_64_int8/phase_events.csv",
+    "power": "measurements/formal/formal_rpi4_r03_o036_kws_dw_conv_64_int8/raw_power.csv",
+    "summary": "measurements/formal/formal_rpi4_r03_o036_kws_dw_conv_64_int8/trial_summary.json"
+  },
+  "evidence_integrity": {
+    "latency": {
+      "sha256": "10f7ff33bb237cb14ebc7cde853e5439d0427da22fcdeadb946d761dadf962ff",
+      "size_bytes": 608752
+    },
+    "logger_output": {
+      "sha256": "32b229621947e724ae5954add8c2dcc458492c2e418a1b572c710587a507b589",
+      "size_bytes": 206
+    },
+    "phases": {
+      "sha256": "46b329be1cb3921ff49ac54a7d17f1ed48d0ac6c946199317aa128f4503478bd",
+      "size_bytes": 688
+    },
+    "power": {
+      "sha256": "796650b1d271a74c5148135ed1107218165296c70ec0908c1b51c4d81a58b907",
+      "size_bytes": 1391311
+    }
+  },
+  "exclusion_reasons": [],
+  "execution_order": 208,
+  "formal_register_row_sha256": "4451e2bf9bb1de652e623ee536a03631ae885aa67f09c8f51c742d6bde8218f9",
+  "input_bank": {
+    "bank_file_sha256": "142775834e26915540bac255d65ab3246381069fd984948cdfab174f21d63a64",
+    "bank_path": "/home/dvrvsimi/edge-energy/input_banks/speech_commands_measurement_bank.npz",
+    "input_count": 120,
+    "input_sequence_id": "speech_commands_test_balanced_n120_seed202608042_v1",
+    "input_sequence_sha256": "186d976722875a4055811dfff1ca76b58aa8ecf541d8fd6847946b3d8a45b1b8",
+    "runtime_policy": "Load/decompress the bank and prepare all reshaped/quantized views before pre-idle. File I/O and preprocessing are outside the measured active window. Reset the active-window sequence to index 0 and cycle modulo 120 in every repeat.",
+    "source_split": "canonical Speech Commands v0.02 12-class test MFCC representation"
+  },
+  "logger": {
+    "affinity": [
+      2
+    ],
+    "command": [
+      "taskset",
+      "-c",
+      "2",
+      "/home/dvrvsimi/edge-energy/.venv/bin/python",
+      "/home/dvrvsimi/edge-energy/scripts/measure_power.py",
+      "--output",
+      "/home/dvrvsimi/edge-energy/measurements/formal/formal_rpi4_r03_o036_kws_dw_conv_64_int8/raw_power.csv",
+      "--duration",
+      "32.5",
+      "--poll-ms",
+      "2",
+      "--aux-ms",
+      "20",
+      "--platform-ms",
+      "200",
+      "--i2c-bus",
+      "1",
+      "--i2c-address",
+      "0x40"
+    ],
+    "pid": 98746
+  },
+  "manifests": {
+    "artifact": {
+      "path": "/home/dvrvsimi/edge-energy/tables/tflite_manifest.json",
+      "sha256": "05b4db6214e5e06b0c9eb0b2526e23efc5990bee4f6b397ac7eb03008e067aab"
+    },
+    "input": {
+      "path": "/home/dvrvsimi/edge-energy/input_banks/input_bank_manifest.json",
+      "sha256": "d38163ef84c2ac1c7e0dcb488d9b33b580626103ab47111165aeb543cd12fbeb"
+    }
+  },
+  "measurement_notes": "Scheduled session trial; schedule_sha256=d3f9de0d011d9ec33c7f82e4dba0f6643cde0bee1d054ac5cd9990131fc3608b",
+  "measurement_phase": "formal",
+  "model": "kws_dw_conv_64",
+  "phase_boundaries_monotonic_ns": {
+    "active_end_ns": 83291412026254,
+    "active_start_ns": 83281411474294,
+    "post_idle_end_ns": 83301412118202,
+    "post_idle_start_ns": 83291412032847,
+    "pre_idle_end_ns": 83281411469571,
+    "pre_idle_start_ns": 83271411389623
+  },
+  "platform_state_end": {
+    "cpu_frequency_khz": 1800000,
+    "cpu_frequency_max_khz": 1800000,
+    "cpu_frequency_min_khz": 1800000,
+    "cpu_governor": "performance",
+    "monitor_update_interval_ms": 9,
+    "monotonic_ns": 83301412329903,
+    "runner_affinity": [
+      3
+    ],
+    "shunt_resistor_uohm": 2000,
+    "temperature_C": 45.764,
+    "throttled_flags_hex": "0x0",
+    "utc": "2026-08-26T17:12:03.768789319Z",
+    "wifi_interface": "wlan0",
+    "wifi_interface_operstate": "down",
+    "wifi_radio_state": "disabled"
+  },
+  "platform_state_start": {
+    "cpu_frequency_khz": 1800000,
+    "cpu_frequency_max_khz": 1800000,
+    "cpu_frequency_min_khz": 1800000,
+    "cpu_governor": "performance",
+    "monitor_update_interval_ms": 9,
+    "monotonic_ns": 83271366580211,
+    "runner_affinity": [
+      3
+    ],
+    "shunt_resistor_uohm": 2000,
+    "temperature_C": 45.277,
+    "throttled_flags_hex": "0x0",
+    "utc": "2026-08-26T17:11:33.723038534Z",
+    "wifi_interface": "wlan0",
+    "wifi_interface_operstate": "down",
+    "wifi_radio_state": "disabled"
+  },
+  "power_analysis": {
+    "auxiliary_read_errors": 0,
+    "complete_logger_diagnostics": {
+      "auxiliary_read_errors": 0,
+      "maximum_power_poll_gap_ms": 6.421313,
+      "mean_power_poll_gap_ms": 2.2443490647099447,
+      "p95_power_poll_gap_ms": 4.40106085,
+      "platform_read_errors": 0,
+      "power_read_errors": 0,
+      "total_read_errors": 0,
+      "valid_power_sample_count": 14481
+    },
+    "frequency_mismatch_sample_count": 0,
+    "maximum_auxiliary_poll_gap_ms": 24.001938,
+    "maximum_logged_frequency_khz": 1800000,
+    "maximum_logged_temperature_C": 48.199,
+    "maximum_platform_poll_gap_ms": 204.444518,
+    "maximum_power_poll_gap_ms": 6.421313,
+    "mean_power_poll_gap_ms": 2.2442203270252077,
+    "measured_auxiliary_sample_count": 1337,
+    "measured_platform_sample_count": 149,
+    "minimum_bus_voltage_V": 5.016,
+    "minimum_logged_frequency_khz": 1800000,
+    "p95_power_poll_gap_ms": 4.401985,
+    "phases": {
+      "active": {
+        "duration_s": 10.00055196,
+        "energy_uJ": 34149289.2963962,
+        "integration_points": 4443,
+        "mean_power_mW": 3414.740449625763
+      },
+      "post_idle": {
+        "duration_s": 10.000085355,
+        "energy_uJ": 25407401.948947705,
+        "integration_points": 4467,
+        "mean_power_mW": 2540.7185085919405
+      },
+      "pre_idle": {
+        "duration_s": 10.000079948,
+        "energy_uJ": 25338555.32820312,
+        "integration_points": 4464,
+        "mean_power_mW": 2533.835275314053
+      }
+    },
+    "platform_read_errors": 0,
+    "power_poll_gaps_over_monitor_interval": 0,
+    "power_read_errors": 0,
+    "total_read_errors": 0,
+    "valid_power_sample_count": 13370
+  },
+  "precision": "int8",
+  "repeat_index": 3,
+  "results": {
+    "failed_inferences": 0,
+    "idle_power_drift_pct": 0.2716527528425995,
+    "inference_window_duration_s": 10.00055196,
+    "inference_window_energy_uJ": 34149289.2963962,
+    "matched_idle_energy_for_active_window_uJ": 25374169.39488325,
+    "matched_idle_power_mW": 2537.2768919529967,
+    "median_invoke_latency_ms": 0.834472,
+    "net_energy_per_inference_uJ": 751.6162656542145,
+    "net_inference_window_energy_uJ": 8775119.901512954,
+    "p95_invoke_latency_ms": 0.8543843999999999,
+    "post_idle_duration_s": 10.000085355,
+    "post_idle_power_mW": 2540.7185085919405,
+    "pre_idle_duration_s": 10.000079948,
+    "pre_idle_power_mW": 2533.835275314053,
+    "successful_inferences": 11675
+  },
+  "runtime_io": {
+    "input_dtype": "int8",
+    "input_index": 0,
+    "input_quantization": {
+      "scale": 0.6202957034111023,
+      "zero_point": 71
+    },
+    "input_shape": [
+      1,
+      49,
+      10,
+      1
+    ],
+    "output_dtype": "int8",
+    "output_index": 30,
+    "output_quantization": {
+      "scale": 0.00390625,
+      "zero_point": -128
+    },
+    "output_shape": [
+      1,
+      12
+    ]
+  },
+  "schedule_identity": {
+    "order_within_repeat": 36,
+    "randomization_seed": 8710827794370702332,
+    "sha256": "d3f9de0d011d9ec33c7f82e4dba0f6643cde0bee1d054ac5cd9990131fc3608b"
+  },
+  "schema_version": 1,
+  "software": {
+    "ai_edge_litert": "2.1.6",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "logger_path": "/home/dvrvsimi/edge-energy/scripts/measure_power.py",
+    "logger_sha256": "744350162b6df522b02a6a5f371da7808cb0864452aa3f2e1e4577f5c51f9bba",
+    "numpy": "2.4.6",
+    "os": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+    "runner_sha256": "6f920e97dce029cc9dcf76928b30fbdecbfed00dd9bfb2ea6fee323d2ccec8b5"
+  },
+  "status": "complete",
+  "trial_end_utc": "2026-08-26T17:12:06.383004645Z",
+  "trial_id": "formal_rpi4_r03_o036_kws_dw_conv_64_int8",
+  "trial_start_utc": "2026-08-26T17:11:28.374983913Z",
+  "valid_trial": true
+}

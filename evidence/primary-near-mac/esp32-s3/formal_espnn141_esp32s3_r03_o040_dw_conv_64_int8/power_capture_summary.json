@@ -1,0 +1,154 @@
+{
+  "calibration": {
+    "absolute_current_calibration": "not_traceable",
+    "interpretation": "within_platform_comparative_measurement_with_stated_limits",
+    "shunt_resistance_basis": "module_R002_marking_and_driver_configuration",
+    "shunt_resistance_ohms": 0.002,
+    "voltage_current_power_values": "nominal_non_traceably_calibrated",
+    "zero_current_characterization_repeats": 4,
+    "zero_current_mean_mA": -0.07,
+    "zero_current_offset_applied": false
+  },
+  "completed_at_utc": "2026-10-13T04:03:59.265234+00:00",
+  "evidence_integrity": {
+    "gpio": {
+      "path": "/home/dvrvsimi/edge-energy/from-mac/esp32-split-host/results/split_trials/pi/measurements/formal_espnn141_esp32s3_r03_o040_dw_conv_64_int8/gpio_phase_events.csv",
+      "sha256": "5987fe48ef762de7ea3b6fd3ae04b7e4d2bef757c1f1b0ff061e7607c08b1401",
+      "size_bytes": 128
+    },
+    "gpio_monitor_output": {
+      "path": "/home/dvrvsimi/edge-energy/from-mac/esp32-split-host/results/split_trials/pi/measurements/formal_espnn141_esp32s3_r03_o040_dw_conv_64_int8/gpiomon_output.txt",
+      "sha256": "c72f1ac14425dcf54b0e41eb2dc2dbb93e81e4d1cd3574851a43aafa4b48beca",
+      "size_bytes": 71
+    },
+    "logger_output": {
+      "path": "/home/dvrvsimi/edge-energy/from-mac/esp32-split-host/results/split_trials/pi/measurements/formal_espnn141_esp32s3_r03_o040_dw_conv_64_int8/logger_output.txt",
+      "sha256": "b724e11344014c17850ce8d2b0538301624d2d153fd06cd2eb38442680d8f998",
+      "size_bytes": 253
+    },
+    "power": {
+      "path": "/home/dvrvsimi/edge-energy/from-mac/esp32-split-host/results/split_trials/pi/measurements/formal_espnn141_esp32s3_r03_o040_dw_conv_64_int8/raw_power.csv",
+      "sha256": "3ef2dc8e5d5fc79baf2e10f12ef8c26b5e968783019e7f69c88274d163a4ba26",
+      "size_bytes": 1261808
+    }
+  },
+  "exclusion_reasons": [],
+  "gpio": {
+    "bias": "pull_down",
+    "capture_backend": "gpiomon_cli",
+    "capture_executable": "/usr/bin/gpiomon",
+    "capture_version": "gpiomon (libgpiod) v2.2.1",
+    "chip": "/dev/gpiochip0",
+    "event_clock": "CLOCK_MONOTONIC",
+    "expected_edge_sequence": [
+      "rising",
+      "falling"
+    ],
+    "initial_value_validation": "inferred_inactive_from_required_first_rising_edge",
+    "line_offset": 17,
+    "pi_header_pin": 11,
+    "signal_semantics": "HIGH only during repeated inference"
+  },
+  "gpio_monitor_command": [
+    "/usr/bin/gpiomon",
+    "--chip",
+    "/dev/gpiochip0",
+    "--bias",
+    "pull-down",
+    "--edges",
+    "both",
+    "--event-clock",
+    "monotonic",
+    "--num-events",
+    "2",
+    "--format",
+    "%E,%S,%o",
+    "17"
+  ],
+  "gpio_monitor_return_code": 0,
+  "idle_window_s": 10.0,
+  "logger_command": [
+    "taskset",
+    "-c",
+    "2",
+    "/home/dvrvsimi/edge-energy/.venv/bin/python",
+    "/home/dvrvsimi/edge-energy/from-mac/esp32-split-host/measure_esp32_power.py",
+    "--output",
+    "/home/dvrvsimi/edge-energy/from-mac/esp32-split-host/results/split_trials/pi/measurements/formal_espnn141_esp32s3_r03_o040_dw_conv_64_int8/raw_power.csv",
+    "--poll-ms",
+    "2.0",
+    "--aux-ms",
+    "20.0",
+    "--i2c-bus",
+    "1",
+    "--i2c-address",
+    "0x40"
+  ],
+  "measurement_boundary": "ESP32 USB-C input after INA226 shunt",
+  "monitor_state_end": {
+    "hwmon_path": "/sys/devices/platform/soc/fe804000.i2c/i2c-1/1-0040/hwmon/hwmon2",
+    "name": "ina226",
+    "shunt_resistor_uohm": 2000,
+    "update_interval_ms": 9
+  },
+  "monitor_state_start": {
+    "hwmon_path": "/sys/devices/platform/soc/fe804000.i2c/i2c-1/1-0040/hwmon/hwmon2",
+    "name": "ina226",
+    "shunt_resistor_uohm": 2000,
+    "update_interval_ms": 9
+  },
+  "phase": "measurement",
+  "phase_boundaries_host_monotonic_ns": {
+    "active_end_ns": 47486564681313,
+    "active_start_ns": 47476505754996,
+    "post_idle_end_ns": 47496564681313,
+    "post_idle_start_ns": 47486564681313,
+    "pre_idle_end_ns": 47476505754996,
+    "pre_idle_start_ns": 47466505754996
+  },
+  "power_analysis": {
+    "auxiliary_read_errors": 0,
+    "maximum_power_poll_gap_ms": 10.369036,
+    "mean_power_poll_gap_ms": 2.370446592855453,
+    "minimum_bus_voltage_V": 5.208,
+    "p95_power_poll_gap_ms": 5.966576,
+    "phases": {
+      "active": {
+        "duration_s": 10.058926317,
+        "energy_uJ": 4282507.910875,
+        "integration_point_count": 4223,
+        "mean_power_mW": 425.74204998771944
+      },
+      "post_idle": {
+        "duration_s": 10.0,
+        "energy_uJ": 2474201.561578125,
+        "integration_point_count": 4313,
+        "mean_power_mW": 247.42015615781253
+      },
+      "pre_idle": {
+        "duration_s": 10.0,
+        "energy_uJ": 2466126.549328125,
+        "integration_point_count": 4150,
+        "mean_power_mW": 246.61265493281255
+      }
+    },
+    "power_poll_gaps_over_monitor_interval": 2,
+    "power_read_errors": 0,
+    "valid_power_observation_count": 12682
+  },
+  "results": {
+    "idle_power_drift_pct": 0.3274370592295753,
+    "inference_window_energy_uJ": 4282507.910875,
+    "matched_idle_energy_for_active_window_uJ": 2484719.8224704885,
+    "matched_idle_power_mW": 247.01640554531252,
+    "net_inference_window_energy_uJ": 1797788.0884045116,
+    "post_idle_power_mW": 247.42015615781253,
+    "pre_idle_power_mW": 246.61265493281255
+  },
+  "schema_version": 1,
+  "started_at_utc": "2026-10-13T04:03:19.881717+00:00",
+  "status": "complete",
+  "trial_id": "formal_espnn141_esp32s3_r03_o040_dw_conv_64_int8",
+  "valid_power_capture": true,
+  "warnings": []
+}

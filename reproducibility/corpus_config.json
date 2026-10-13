@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "description": "Prespecified model corpus for the canonical pre-hardware run.",
+  "minimum_widths_per_replicated_family": 4,
+  "quality_gates": {
+    "max_fp32_tflite_primary_metric_abs_delta": 0.001,
+    "max_int8_primary_metric_drop": 0.05,
+    "minimum_balanced_accuracy_margin_over_chance": 0.05,
+    "failure_policy": "retain an auditable exclusion row; do not silently drop the model"
+  },
+  "deployment_failure_rules": {
+    "conversion_failure": "attempt the remaining models, retain a failure row, and stop before analysis; any corpus exclusion requires a separately versioned decision",
+    "dtype_failure": "full INT8 rows require int8 input and output tensors",
+    "operator_failure": "ESP32-S3 rows require successful resolver compilation for every graph operator",
+    "memory_failure": "exclude only from the platform whose tensor-arena allocation fails",
+    "numerical_failure": "exclude a deployment whose frozen-input outputs fail the recorded software agreement tolerance",
+    "stability_failure": "exclude a deployment that cannot complete repeated invocations without reset or allocation failure",
+    "reporting_policy": "never silently drop a model; preserve an exclusion row and reason"
+  },
+  "expected_model_count": 43,
+  "application_anchors": [
+    "resnet8",
+    "ds_cnn",
+    "mobilenetv2_tiny_vww",
+    "fc_autoencoder_toyadmos"
+  ],
+  "singleton_structural_controls": [
+    "dense_bottleneck_kws"
+  ],
+  "replicated_families": {
+    "std_conv": {
+      "task": "cifar10_probe",
+      "width_parameter": "channels",
+      "widths": [16, 20, 24, 28, 32, 36, 40]
+    },
+    "dw_conv": {
+      "task": "cifar10_probe",
+      "width_parameter": "channels",
+      "widths": [40, 48, 56, 64, 72, 80, 96]
+    },
+    "highres_lowchan": {
+      "task": "cifar10_probe",
+      "width_parameter": "channels",
+      "widths": [8, 12, 16, 20]
+    },
+    "lowres_highchan": {
+      "task": "cifar10_probe",
+      "width_parameter": "channels",
+      "widths": [24, 32, 48, 64]
+    },
+    "mlp": {
+      "task": "cifar10_probe",
+      "width_parameter": "hidden_units",
+      "widths": [64, 128, 256, 512]
+    },
+    "bottleneck_residual": {
+      "task": "cifar10_probe",
+      "width_parameter": "stem_channels",
+      "widths": [8, 12, 16, 20]
+    },
+    "kws_std_conv": {
+      "task": "kws_probe",
+      "width_parameter": "channels",
+      "widths": [20, 24, 28, 32]
+    },
+    "kws_dw_conv": {
+      "task": "kws_probe",
+      "width_parameter": "channels",
+      "widths": [40, 48, 56, 64]
+    }
+  },
+  "primary_controlled_pairs": [
+    {
+      "task": "cifar10_probe",
+      "model_a": "std_conv_32",
+      "model_b": "dw_conv_64"
+    },
+    {
+      "task": "kws_probe",
+      "model_a": "kws_std_conv_32",
+      "model_b": "kws_dw_conv_64"
+    }
+  ]
+}

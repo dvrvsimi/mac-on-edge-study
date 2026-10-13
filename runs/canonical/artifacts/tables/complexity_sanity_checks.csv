@@ -1,0 +1,9 @@
+check,status,detail
+FLOP/MAC spread,pass,"INT8 MACs span 115,456 to 19,317,376 (167.3x, 2.22 decades)."
+CIFAR std_conv vs dw_conv matched pair,pass,Closest CIFAR pair: std_conv_32 vs dw_conv_64 differs by 1.1% MACs and 3.9x activation-output bytes.
+KWS std_conv vs dw_conv matched pair,pass,Closest KWS pair: kws_std_conv_32 vs kws_dw_conv_64 differs by 0.2% MACs and 4.0x activation-output bytes.
+FP32/INT8 MAC equality,pass,43/43 model pairs have identical FP32 and INT8 MACs.
+BOPs differ by precision,pass,BOP reduction range: 16.0x to 16.0x.
+Activation bytes differ by precision,pass,Activation RW reduction range: 4.0x to 4.0x.
+TFLite MAC audit,pass,Max absolute FP32/INT8 TFLite MAC delta: 0.000000%.
+INT8 runtime-shape profile,pass,43/43 INT8 models profiled; model set match=True; finite intensity=True; activation category sum=True; no other activation without other ops=True.
