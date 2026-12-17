@@ -39,11 +39,11 @@ The earlier ESP-NN 1.3.1 campaign produced a different standard/depthwise orderi
 | [`results/`](results/) | Raspberry Pi formal register and ESP32-S3 deployment-conformance records |
 | [`analysis/`](analysis/) | Analysis programs, validated trial/condition tables, figures and integrity reports |
 | [`evidence/`](evidence/) | Complete raw records for all repetitions of the two primary near-MAC comparisons on both platforms |
-| [`reproducibility/`](reproducibility/) | Environment, corpus, provenance and repository-integrity records |
+| [`reproducibility/`](reproducibility/) | Environment, corpus, provenance, full evidence archives and repository-integrity records |
 | [`docs/`](docs/) | Measurement schema and ESP-NN version provenance |
 
 ## Reproducibility and evidence policy
 
 The public repository retains the frozen deployment artifacts, input banks, exact platform source and configuration, schedules, compact result tables, analysis code, figures and the raw evidence behind the primary comparisons. Start with [`reproducibility/README.md`](reproducibility/README.md) for validation commands.
 
-The complete raw power traces for every trial, Keras checkpoints and large derived training arrays are retained separately in the sibling `mac-on-edge-evidence/` archive. Firmware build directories, downloaded components, generated flash images, superseded scripts, transfer copies and temporary files are excluded because they are reproducible from the retained source and frozen artifacts.
+The [complete raw evidence archives](reproducibility/evidence-archive.md) are published as GitHub Release assets. Extracting them beside the repository re-creates the `../mac-on-edge-evidence/` path used for full raw-trial reanalysis. Firmware build directories, downloaded components, generated flash images, superseded scripts, transfer copies and temporary files are excluded because they are reproducible from the retained source and frozen artifacts.

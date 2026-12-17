@@ -1,6 +1,6 @@
 # Raspberry Pi formal-result artifacts
 
-This directory contains derived, paper-facing artifacts generated from the 258 formal Raspberry Pi trials retained in the sibling `mac-on-edge-evidence` directory. No raw trial, frozen model, input bank, measurement control, logger or runner was changed.
+This directory contains derived, paper-facing artifacts generated from the 258 formal Raspberry Pi trials in the [complete evidence archive](../../reproducibility/evidence-archive.md). No raw trial, frozen model, input bank, measurement control, logger or runner was changed.
 
 The condition-level unit is one model–precision condition summarized across three technical repetitions. The analysis uses 10,000 model-family cluster-bootstrap replicates with recorded seed `20260827`. The bootstrap samples families with replacement and carries all widths from every selected family into the replicate. It does not treat the three technical repetitions as independent architectures.
 

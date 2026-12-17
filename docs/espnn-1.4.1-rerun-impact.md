@@ -31,5 +31,5 @@ The 1.4.1 campaign is therefore the final ESP32-S3 result set. The 1.3.1 campaig
 
 - Final derived analysis: [`analysis/esp32-s3/`](../analysis/esp32-s3/)
 - Public primary-pair raw evidence: [`evidence/primary-near-mac/esp32-s3/`](../evidence/primary-near-mac/esp32-s3/)
-- Complete final raw campaign: `mac-on-edge-evidence/esp32-s3/esp-nn-1.4.1/raw/split_trials/`
-- Archived superseded campaign: `mac-on-edge-evidence/esp32-s3/esp-nn-1.3.1/`
+- [Complete final raw campaign](../reproducibility/evidence-archive.md): extract to `../mac-on-edge-evidence/esp32-s3/esp-nn-1.4.1/raw/split_trials/`
+- [Archived superseded campaign](../reproducibility/evidence-archive.md): extract to `../mac-on-edge-evidence/esp32-s3/esp-nn-1.3.1/`

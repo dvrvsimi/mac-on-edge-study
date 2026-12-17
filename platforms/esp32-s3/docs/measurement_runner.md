@@ -164,9 +164,9 @@ During acquisition, the Pi bundle stored power/GPIO evidence beneath
 and merged evidence beneath
 `platforms/esp32-s3/results/split_trials/{mac,pi,merged}/measurements/`.
 
-The complete final workspace has been moved unchanged to
-`mac-on-edge-evidence/esp32-s3/esp-nn-1.4.1/raw/split_trials/`. The public
-repository retains the 12 ESP32-S3 trials behind the primary comparisons.
+The complete final workspace is published as a [downloadable evidence archive](../../../reproducibility/evidence-archive.md). Extract it beside the repository to create
+`../mac-on-edge-evidence/esp32-s3/esp-nn-1.4.1/raw/split_trials/`. The public
+repository also retains the 12 ESP32-S3 trials behind the primary comparisons.
 
 The primary outcome in each merged `trial_summary.json` is
 `results.net_energy_per_inference_uJ`.

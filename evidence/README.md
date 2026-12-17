@@ -18,4 +18,4 @@ Each condition has all three randomized technical repetitions on each platform: 
 
 The copied files are unmodified. Historical absolute paths inside summaries and logger output are retained as provenance and are not current repository paths.
 
-This is a bounded public audit subset. The complete ESP-NN 1.4.1 raw campaign is retained under `mac-on-edge-evidence/esp32-s3/esp-nn-1.4.1/raw/split_trials/`. The superseded ESP-NN 1.3.1 campaign remains separately archived and is not mixed with the final results.
+This is a bounded public audit subset. The [complete ESP-NN 1.4.1 campaign and the separate historical ESP-NN 1.3.1 campaign are downloadable as release assets](../reproducibility/evidence-archive.md). They are not mixed with the final results.
